@@ -1,0 +1,394 @@
+\section{Preliminaries}\label{sec:preliminaries}
+An irreducible factor of a multivariate polynomial may split on every
+coordinate line. To reconstruct it we use the factors of suitable
+line restrictions together with sparse equations for their roots.
+Proposition~\ref{prop:reconstruction} converts these data into a circuit
+in any characteristic.
+
+\subsection{Sparse representation and arithmetic circuits}
+We regard the input as a formal polynomial over $K=\Q$ or $\F_p$.
+The sparse encoding records the nonzero terms in the expression
+\begin{equation*}
+ f=\sum_{j=1}^s c_jX^{a(j)},\qquad
+ c_j\in K^\times,\qquad a(j)\in\mathbb Z_{\Ge0}^n,
+\end{equation*}
+where $n,s\Ge1$ and the exponent vectors are distinct. We write
+$\poly$ for a polynomial bound with absolute exponents. Each exponent
+occupies $\lceil\log(d+1)\rceil$ bits. Over $\Q$ we use reduced
+fractions with positive denominators. An integer is encoded by a
+sign bit and its binary magnitude, using one magnitude bit for zero.
+Over $\F_p$ we use least nonnegative residues in $\lceil\log p\rceil$
+bits. The table length apart from the binary header is
+\begin{equation}\label{eq:encoding}
+  sn\lceil\log(d+1)\rceil+\sum_{j=1}^s\operatorname{bits}(c_j),
+\end{equation}
+where the length of a rational coefficient includes the length prefixes
+and is $O(H)$. The header specifies $n,s,d$ and the field in
+$O(\log(2+ns(d+1)))$ bits for a fixed field, with $O(\log p)$
+additional bits when $p$ is part of the input.
+
+Complete factorization over $K$ means computing
+\begin{equation*}
+ f=c\prod_{j=1}^r g_j^{e_j},\qquad c\in K^\times,\qquad
+ e_j\in\mathbb Z_{>0},
+\end{equation*}
+where the $g_j$ are pairwise nonassociate irreducibles in $K[X]$.
+The output gives a circuit for each chosen representative $g_j$,
+its exponent $e_j$ in binary and the corresponding scalar $c$.
+If $d=0$ we return only $c=f$. Otherwise put
+\begin{equation}\label{eq:monomial}
+  b_i=\min_{1\Le j\Le s}a(j)_i,\qquad
+  M(f)=\prod_{i=1}^n X_i^{b_i},\qquad F=f/M(f).
+\end{equation}
+For each $b_i>0$ output the input $X_i$ as a depth-zero circuit
+with multiplicity $b_i$. If $F$ is constant, set $c=F$ and stop.
+Otherwise $F$ has the same $s\Ge2$ terms
+up to translation of their exponents. By additivity of degree, every
+variable absent from $F$ is absent from each of its factors.
+Renumber the remaining variables as $X_1,\ldots,X_N$ and put
+$d_i=\deg_{X_i}F$. Then $1\Le d_i\Le d$ and $N\Le n$. By total degree
+there are at most $nd$ nonconstant factors counted with multiplicity.
+
+The working field $k$ is $\Q$ if $K=\Q$ and a finite extension of $K$
+if $K=\F_p$. We write $\deg_i$ for degree in $X_i$, with
+$\deg_i0=-\infty$. Field operations include equality tests. Univariate
+factorization over $k$ returns the distinct monic irreducibles with
+their multiplicities.
+
+A division-free arithmetic circuit has variables and field constants
+as inputs and addition and multiplication gates of unbounded fan-in.
+The designated output may be an input. Size counts wires with
+multiplicity. Depth is the maximum number of
+gates on an input-to-output path, excluding the input. Formal degree
+is one at inputs, the maximum at sums and the sum at products.
+Formal degree bounds apply at every gate.
+
+\subsection{Specialization and multiplicities}
+In positive characteristic the multiplicity of a geometric root may
+exceed the multiplicity of the corresponding irreducible factor.
+For instance, $Y^p-X$ is irreducible over $k(X)$ but has a single
+root of multiplicity $p$ over its algebraic closure.
+
+Fix $Y=X_i$, write $U=X_{-i}$ for the remaining variables and let
+$F=c\prod_h h^{e_h}$ be the irreducible factorization over $k$.
+Geometric roots in $Y$ are taken over an algebraic closure of $k(U)$.
+For each $h$ of positive $Y$-degree, let $q_h$ be the largest power
+of $p$ dividing all positive $Y$-exponents of $h$ in characteristic
+$p$, and put $q_h=1$ in characteristic zero. Define
+\begin{equation}\label{eq:weights}
+       h(U,Y)=H_h(U,Y^{q_h}),\qquad H_h\in k[U,Z],\qquad M_h=e_hq_h.
+\end{equation}
+We call $M_h$ the weight of $h$ on the chosen axis. The quantities
+$H_h,q_h,M_h$ all depend on this choice.
+
+\begin{lemma}\label{lem:specialization}
+For each $h$ of positive $Y$-degree, $H_h$ is irreducible and
+separable in $k(U)[Z]$. Each of the $\deg_Z H_h$ distinct roots
+of $h$ has multiplicity $M_h$ in $F$. No two factors share a root.
+
+If a specialization of some of the variables $U$ preserves $\deg_Y F$,
+it preserves the $Y$-degree of every factor. The new root
+multiplicities are obtained by partitioning the multiset of old
+multiplicities and adding within each part.
+\end{lemma}
+\begin{proof}
+An irreducible $h$ of positive $Y$-degree is primitive in $Y$.
+Gauss's lemma gives irreducibility over $k(U)$ and keeps distinct
+primitive factors nonassociate. A factorization of $H_h$ would give a
+factorization of $h$ by substitution, and $\partial_ZH_h\ne0$ by the
+choice of $q_h$. For each root $\gamma$ of $H_h$, the polynomial
+$Y^{q_h}-\gamma$ is $(Y-\beta)^{q_h}$ for a unique $\beta$ over the
+algebraic closure. This proves the assertions before specialization.
+
+No factor can increase in degree, and their degrees counted with
+multiplicity still add to $\deg_Y F$. Thus every degree is preserved.
+List the roots of each specialized $H_h$ with repetition in an algebraic
+closure of the remaining coefficient field. Its list has the same length
+as before. Replace each entry by its unique $q_h$-th root and give it
+weight $M_h$. Collecting equal entries, within and across lists, gives
+the asserted partition.
+\end{proof}
+
+The proof applies to any polynomial of positive $Y$-degree, including
+a specialization of $F$ divisible by a coordinate variable $X_j$.
+
+We measure root multiplicities by Hasse derivatives. For a rational
+function $R$ in $Y$, put $D_Y^{[j]}R=[T^j]R(Y+T)$, expanding over
+the rational function field. Thus $D_Y^{[1]}=\partial_Y$ and
+$D_Y^{[j]}Y^b=\binom bjY^{b-j}$ for $b\Ge j$, with value zero for
+$0\Le b<j$. Comparing coefficients gives
+\begin{equation}\label{eq:hasse}
+      D_Y^{[j]}(RS)=\sum_{a=0}^j D_Y^{[a]}R\,D_Y^{[j-a]}S.
+\end{equation}
+We write $D_i^{[j]}$ for $D_{X_i}^{[j]}$. The multiplicity of a root
+$\beta$ of a nonzero polynomial $P$ is the least $j$ for which
+$(D_Y^{[j]}P)(\beta)\ne0$.
+
+\begin{definition}\label{def:center}
+For $\alpha\in k^N$ let $F_i(Y)$ be the restriction of $F$ obtained by
+putting $X_{-i}=\alpha_{-i}$ and $X_i=Y$. A \emph{separating center}
+is a point $\alpha$ with $F(\alpha)\ne0$ such that, for each $i$, $F_i$
+has degree $d_i$ and has as many distinct geometric roots as $F$ in
+$X_i$ over $k(X_{-i})$. A \emph{label} on axis $i$ is a pair $(i,u)$
+with $u$ a monic irreducible factor of $F_i$ over $k$. Its weight is
+its multiplicity in $F_i$.
+\end{definition}
+
+At a separating center each part in Lemma~\ref{lem:specialization}
+is a singleton. Thus each label $(i,u)$ belongs to a unique $h$,
+characterized by $u\mid h(\alpha_{-i},Y)$. Since $k$ is perfect,
+$u$ is separable. Its multiplicity in the restriction of $h$ is $q_h$
+and its multiplicity in $F_i$ is $M_h$. Every nonconstant factor has
+at least one label, and there are at most $\sum_i d_i\Le nd$ labels.
+
+To lift a root of $H_h$ it suffices to know a multiple of $H_h$ in
+which that root is simple. The sparsity requirement in the next
+definition concerns the multiple and places no restriction on $h$.
+
+\begin{definition}\label{def:data}
+The \emph{reconstruction data} at a separating center consist of the
+partition of the labels by the irreducible factors $h$ of $F$ over
+$k$, the multiplicity $e_h$ of each block, and the power $q_h$ on each
+axis of that block. For each label $(i,u)$ of the block we also require
+a polynomial $S(U,Z)$ over $k$ with at most $s$ terms and individual
+degrees at most $d$ such that
+\begin{equation}\label{eq:simple}
+   H_h\mid S,\qquad
+   \partial_Z S(\alpha_{-i},\beta^{q_h})\ne0
+                     \quad\text{for every root $\beta$ of $u$}.
+\end{equation}
+\end{definition}
+
+\subsection{Root lifting and circuit reconstruction}\label{sec:lifting}
+The equations in Definition~\ref{def:data} determine the power series
+expansions of the roots at the separating center. A coefficient formula
+for these series permits their simultaneous computation by circuits of
+constant depth. We assume that $k$ contains $W$ specified distinct
+elements, where
+\begin{equation}\label{eq:points}
+                         W=(2+n+d)^8.
+\end{equation}
+Over $\Q$ take $0,\ldots,W-1$. We will use $4(nd+1)\Le(2+n+d)^2$.
+
+These points let us extract coefficients at constant depth. Let $P$
+have degree at
+most $b<W$ in an auxiliary variable, with coefficients in a
+polynomial ring over $k$. Any $k$-linear combination of these
+coefficients is a linear combination of $b+1$ evaluations of $P$
+at distinct points. Compute the weights by inverting
+the scalar Vandermonde matrix. A circuit of size $a$ gives one of size
+$O((a+1)(b+1))$ with at most two additional layers. This includes
+evaluation at one after truncation.
+
+The following coefficient identity is a form of the diagonal formula
+of \citet[Proposition~2]{Fur67}. For its use in bounded-depth
+factorization see \citet[Theorems~3.1 and~4.3]{BKRSST26} and
+\citet[Section~2.6]{BKRS26}. The proof allows nilpotent coefficients.
+
+\begin{lemma}\label{lem:lift-formula}
+Let $A$ be a commutative algebra over a field and $P\in A[T,z]$ with
+$P(0,0)=0$ and $c=\partial_zP(0,0)\in A^\times$. The unique root
+$\delta\in TA[[T]]$ of $P(T,\delta)=0$ satisfies, for $D\Ge1$,
+\begin{equation}\label{eq:lift-formula}
+ \delta\equiv\sum_{j=1}^{2D}c^{-j-1}[z^{j-1}]
+             \bigl(\partial_zP\,(cz-P)^j\bigr)\pmod{T^{D+1}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At order $a\Ge1$ the equation is linear in $[T^a]\delta$ with
+coefficient $c$, and all other terms use lower orders. This gives
+existence and uniqueness. Divide by the monic polynomial $z-\delta$
+to get $P=(z-\delta)V$ with $V(0,0)=c$. In $A((z))[[T]]$ we have
+\begin{equation*}
+   \frac{z\partial_zP}{P}
+       =\sum_{a\Ge0}\delta^az^{-a}+\frac{z\partial_zV}{V}.
+\end{equation*}
+The last term has no negative powers of $z$, so the coefficient of
+$z^{-1}$ on the left is $\delta$.
+
+Expand the same rational function as
+\begin{equation*}
+   \frac{\partial_zP}{c}\sum_{j\Ge0}
+                 \biggl(\frac{cz-P}{cz}\biggr)^j.
+\end{equation*}
+Give $T$ weight two and $z$ weight one. Since $cz-P$ belongs to
+$(T,z^2)$, each monomial of the ratio has weight at least one.
+The sum is coefficientwise finite, with $z$-exponents bounded below
+at each $T$-order. Multiplication by one minus the ratio verifies the
+expansion. The weight of $T^az^{-1}$ is $2a-1$, so for $a\Le D$ we may
+omit every $j>2D$. The term $j=0$ contributes nothing. Taking the
+coefficient of $z^{-1}$ gives \eqref{eq:lift-formula}.
+\end{proof}
+
+For a label $(i,u)$ from $h$, put $q=q_h$ on this axis. Let $u_*(V)$
+be the monic polynomial with roots $\beta^q$ as $\beta$ runs through
+the roots of $u$. In characteristic zero $u_*=u$. In characteristic
+$p$ raise the coefficients of $u$ to the $q$-th power while keeping
+the exponents fixed. Frobenius is an automorphism of $k$ and $u_*$
+is separable of the same degree as $u$.
+
+\begin{lemma}\label{lem:simultaneous}
+Let $S$ satisfy \eqref{eq:simple}, let $D=nd$ and take a vector
+$B=(B_j)_{j\ne i}$ with $B_j$ equal to zero or $X_j-\alpha_j$.
+One can construct a division-free circuit over $k$ computing a polynomial
+$R(T,V)$ such that for each root $\gamma$ of $u_*$,
+\begin{equation*}
+  R(0,\gamma)=\gamma,\qquad
+  S(\alpha_{-i}+TB,R(T,\gamma))\equiv0\pmod{T^{D+1}}.
+\end{equation*}
+The circuit has constant depth and polynomial size and formal degree
+in $n,s,d$. Its construction uses $\poly(n,s,d)$ field operations.
+\end{lemma}
+\begin{proof}
+Set $P=S(\alpha_{-i}+TB,V+z)$ and $c(V)=\partial_ZS(\alpha_{-i},V)$.
+Compute the inverse $b(V)$ of $c(V)$ modulo $u_*$ by a linear solve,
+taking $\deg b<\deg u_*$. This is possible by \eqref{eq:simple}.
+Use the polynomial
+\begin{equation*}
+ R(T,V)=V+\sum_{j=1}^{2D} b(V)^{j+1}[z^{j-1}]
+                 \bigl(\partial_zP\,(c(V)z-P)^j\bigr).
+\end{equation*}
+At $V=\gamma$, Lemma~\ref{lem:lift-formula} applied to the root
+increment gives the congruence.
+
+Construct $P$ and its derivative from the terms of $S$, differentiating
+before substitution. Powers use single product gates. The $z$-degree
+before coefficient extraction is at most $(2D+1)d$. Interpolate in
+parallel for all the summands. Counting degrees in the formula gives
+\begin{equation}\label{eq:lift-degrees}
+       \deg_V R\Le(4D+3)d+1,\qquad \deg_T R\Le(2D+1)nd.
+\end{equation}
+The circuit uses a constant number of layers of polynomial fan-in,
+and all scalar computations have polynomial cost.
+\end{proof}
+
+The product over the roots of $u_*$ is a norm over $k$. To compute
+this norm in constant depth, we deform $u_*$ to a polynomial with
+distinct roots in $k$.
+
+\begin{lemma}\label{lem:product}
+Let $u_*(V)\in k[V]$ be monic separable of degree $1\Le m\Le d$.
+Let $b$ be a positive integer with $m^2b^2<W$. Suppose $J(V)$ has
+$V$-degree at most $b$ and is given by a division-free circuit over
+$k$, possibly with other indeterminates.
+Then $\prod_{\gamma:\,u_*(\gamma)=0}J(\gamma)$ has a division-free
+circuit over $k$ with an absolute constant increase in depth and a
+polynomial increase in size and formal degree in terms of the original
+bounds, $n$ and $d$. The extra scalar computations take $\poly(n,d)$
+field operations.
+\end{lemma}
+\begin{proof}
+Choose distinct $c_1,\ldots,c_m\in k$ and put
+\begin{equation*}
+     u_\xi(V)=(1-\xi)\prod_{\nu=1}^m(V-c_\nu)+\xi u_*(V).
+\end{equation*}
+Let $C_\xi$ be the matrix of multiplication by $V$ modulo $u_\xi$ in
+the power basis. Its entries are affine in $\xi$. Thus
+$\det J(C_\xi)$ has $\xi$-degree at most $L=mb$. At $\xi=1$,
+evaluation at the roots of $u_*$ diagonalizes multiplication by $V$
+over a splitting field. The determinant at one is the desired product.
+
+At $\xi=0$ each $c_\nu$ lifts uniquely to a root $v_\nu(\xi)$ of
+$u_\xi$ in $k[[\xi]]$. The differences of the lifted roots are units,
+so evaluation at them has an invertible Vandermonde matrix over the
+series ring. The same diagonalization gives
+\begin{equation*}
+                  \det J(C_\xi)=\prod_{\nu=1}^mJ(v_\nu(\xi)).
+\end{equation*}
+Compute the $v_\nu$ through order $L$ by \eqref{eq:lift-formula}
+applied to $u_\xi(c_\nu+z)$. Substitute the truncations into the
+product. The resulting polynomial agrees with the determinant through
+order $L$ and has $\xi$-degree at most $mbL<W$. Truncate through order
+$L$ and evaluate at one by interpolation. The bound on the degree of
+the determinant makes this exact.
+
+The lifts use scalar arrays of polynomial degrees in two variables.
+Each truncated lift is a sum of scalar multiples of powers of $\xi$.
+The substitutions, the parallel product and one interpolation give the
+claimed circuit bounds.
+\end{proof}
+
+The conjugate products determine the monic part of a factor in any
+one variable. Its leading coefficient may itself be a polynomial in all
+the other variables. We eliminate it by taking two values with these
+other variables fixed.
+
+\begin{proposition}\label{prop:reconstruction}
+Given the reconstruction data of Definition~\ref{def:data} and the
+points in \eqref{eq:points}, one can construct the normalized factors
+in $\poly(n,s,d)$ field operations,
+\begin{equation}\label{eq:reconstruction}
+            U_h(X)=\frac{h(X)}{h(\alpha)},\qquad
+            F=F(\alpha)\prod_h U_h^{e_h}.
+\end{equation}
+The $U_h$ have division-free
+circuits over $k$ of absolute constant depth and size and formal degree
+polynomial in $n,s,d$.
+\end{proposition}
+\begin{proof}
+Put $D=nd$, $Y_i(T)=\alpha_i+T(X_i-\alpha_i)$ and
+\begin{equation*}
+ x^{(i)}(T)=(Y_1(T),\ldots,Y_i(T),\alpha_{i+1},\ldots,\alpha_N),
+ \qquad x^{(0)}(T)=\alpha.
+\end{equation*}
+Fix a block corresponding to $h$. If the block has no label on
+axis $i$, then $h$ is independent of $X_i$ by degree preservation.
+Otherwise, let $U(T)$ be the common tuple obtained by omitting
+coordinate $i$ from $x^{(i)}(T)$ and $x^{(i-1)}(T)$.
+
+Write $q=q_h$ on this axis. For each root $\beta$ of a label of the
+block there, $\gamma=\beta^q$ is a simple root of
+$H_h(\alpha_{-i},Z)$. Its continuation $\eta_\gamma(T)$ as a root
+of $H_h(U(T),Z)$ is also a root of $S(U(T),Z)$. By uniqueness for
+the latter equation, Lemma~\ref{lem:simultaneous} computes it modulo
+$T^{D+1}$. Use $B_j=X_j-\alpha_j$ for $j<i$ and $B_j=0$ for $j>i$.
+
+The $\gamma$ are precisely the distinct roots of $H_h(\alpha_{-i},Z)$.
+Their lifts have pairwise invertible differences, so successive
+division by $Z-\eta_\gamma(T)$ factors $H_h(U(T),Z)$ over the series
+ring after adjoining the initial roots. Cancelling the invertible
+leading coefficient yields
+\begin{equation}\label{eq:quotients}
+ \frac{h(x^{(i)}(T))}{h(x^{(i-1)}(T))}
+       =\prod_{\gamma}
+           \frac{Y_i(T)^q-\eta_\gamma(T)}
+                {\alpha_i^q-\eta_\gamma(T)}.
+\end{equation}
+All denominators are units since $F(\alpha)\ne0$. The empty product
+gives the same formula on axes absent from the block. For each label
+use Lemma~\ref{lem:product} on $Y_i(T)^q-R(T,V)$ and on
+$\alpha_i^q-R(T,V)$. By \eqref{eq:lift-degrees} we may take
+$b=(4nd+3)d+1$, so $mb\Le4(nd+1)d^2<\sqrt W$. This gives the
+two products separately to the required precision over $k$.
+
+Multiply the numerators over all labels of the block to get $A(T)$
+and the denominators to get $C(T)$. Put $c=C(0)\in k^\times$. Telescoping
+\eqref{eq:quotients} gives
+\begin{equation*}
+ \frac{A(T)}{C(T)}
+        \equiv\frac{h(\alpha+T(X-\alpha))}{h(\alpha)}
+                                                   \pmod{T^{D+1}}.
+\end{equation*}
+Since $1-C(T)/c$ is divisible by $T$, we have
+\begin{equation*}
+   \frac{A(T)}{C(T)}\equiv
+   \frac{A(T)}c \sum_{a=0}^D\bigl(1-C(T)/c\bigr)^a\pmod{T^{D+1}}.
+\end{equation*}
+The polynomial $h(\alpha+T(X-\alpha))/h(\alpha)$ has $T$-degree at
+most $D$. Truncating the last sum with its prefactor and evaluating
+at one gives $U_h$. Only the scalar $c$ is inverted in this step.
+
+There are at most $nd$ initial roots across the axes. By
+\eqref{eq:lift-degrees} the last polynomial before truncation has
+$T$-degree at most
+\begin{equation*}
+             (D+1)D\bigl((2D+1)D+d\bigr)\Le2D^2(D+1)^2<W.
+\end{equation*}
+One interpolation suffices. The substitutions for the different axes
+are independent of the values of the earlier ratios. Hence they add
+only constant depth in total. A circuit of depth $a$ and maximum
+fan-in $b$ has formal degree at most $b^a$. Here the depth is constant
+and both the fan-in and the number of gates are polynomial.
+Evaluation of $F$ at $\alpha$ supplies the scalar in
+\eqref{eq:reconstruction}.
+\end{proof}

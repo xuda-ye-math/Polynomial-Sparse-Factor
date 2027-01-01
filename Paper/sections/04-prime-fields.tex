@@ -1,0 +1,711 @@
+\section{Factorization over prime fields}\label{sec:prime}
+In characteristic $p$ an irreducible factor $h$ of positive
+$X_i$-degree contributes zero to $\partial_i F/F$ if $p\mid e_h$
+or if the power $q_h$ in \eqref{eq:weights} exceeds one. The fraction
+$D_i^{[q_h]}h/h$ has a pole of order $q_h$ at every geometric
+$X_i$-root of $h$, since its numerator is the derivative of the
+separable polynomial $H_h$ evaluated at $X_i^{q_h}$.
+
+Let $k$ be a finite extension of $\F_p$ of degree $a$, given by a
+basis and a multiplication table. Arithmetic in $k$ takes
+$\poly(a,\log p)$ bit operations per field operation, including
+inversion by linear algebra. Until descent, irreducibility of a
+multivariate factor is over $k$. Assume that the remainder $F$ in
+\eqref{eq:monomial} is nonconstant, so $s\Ge2$ and $d\Ge1$.
+On a fixed axis write $Y=X_i$, $U=X_{-i}$, $K_U=k(U)$ and
+$m=\deg_Y F$. In arguments on one axis $F$ may also be any partial
+specialization in $U$ with $m>0$. The bounds $s,d$ always refer to
+the original input.
+
+\subsection{Residue spaces}\label{sec:residues}
+For a power $q$ of $p$, a simple pole in $Z$ gives a pole of order
+$q$ under $Z=Y^q$. The differential equation of
+\citet{Nie93,Nie94} for simple poles with residues in $\F_p$ applies
+over the possibly imperfect field $K_U$. Its higher-order analogues
+bound the support of the numerator in the parameters $U$.
+
+Write $\supp_U P$ for the set of $U$-exponents of a polynomial $P$,
+collecting coefficients in the remaining variable. Put
+\begin{equation}\label{eq:digits}
+ J=\lceil\log_p(d+1)\rceil,\qquad B=p^J,\qquad L=(p-1)J,\qquad
+ \mathcal V=\supp_U F.
+\end{equation}
+With the ceiling taken coordinatewise, define
+\begin{equation}\label{eq:support}
+ \mathcal U=\biggl\{\biggl\lceil
+  \frac1B\sum_{j=0}^{J-1}p^j\sum_{\ell=1}^{p-1}v_{j\ell}
+  \biggr\rceil:v_{j\ell}\in\mathcal V\biggr\}.
+\end{equation}
+There are at most $s^L$ choices, and the sum of the weights is $B-1$.
+Thus each coordinate is at most $d$. For $U$ empty both sets
+consist of the empty vector.
+
+\begin{lemma}\label{lem:poles}
+Let $P,A\in k[U,Z]$ with $P\ne0$ and $\deg_Z A<\deg_Z P$. Then
+\begin{equation}\label{eq:poles}
+                 D_Z^{[p-1]}(AP^{p-1})=A^p
+                 \quad\Longleftrightarrow\quad
+                 \frac AP=\sum_{\theta}\frac{c_\theta}{Z-\theta},
+                 \qquad c_\theta\in\F_p,
+\end{equation}
+where the $\theta$ are distinct in $\overline{K_U}$ and the sum may
+be empty. Under these equivalent conditions, $\supp_U A\subseteq
+\mathcal U$ if $\supp_U P\subseteq\mathcal V$ and $A$ has individual
+$U$-degrees at most $d$.
+\end{lemma}
+\begin{proof}
+For $R=A/P$ and any power $b>1$ of $p$,
+\begin{equation*}
+ D_Z^{[b-1]}(AP^{b-1})=D_Z^{[b-1]}(RP^b)=P^bD_Z^{[b-1]}R,
+\end{equation*}
+since $P(U,Z+T)^b$ has no term of $T$-degree between $1$ and $b-1$.
+For $b=p$ the equation on the left of \eqref{eq:poles} thus gives
+$D_Z^{[p-1]}R=R^p$. At a pole of order $t$, the two sides have pole
+orders at most $t+p-1$ and exactly $pt$, respectively. Hence $t=1$.
+Comparison at order $-p$ gives $c_\theta=c_\theta^p$, and properness
+excludes a polynomial part. Conversely, the partial fractions give
+$D_Z^{[b-1]}R=R^b$ for every such $b$, since $c_\theta^b=c_\theta$
+and $(-1)^{b-1}=1$ in $k$.
+
+In particular $A^B=D_Z^{[B-1]}(AP^{B-1})$. If $v\in\supp_U A$,
+then $Bv$ occurs on the left. Differentiation in $Z$ introduces no
+new $U$-exponent. By the identity
+\begin{equation}\label{eq:digit-product}
+                    P^{B-1}=\prod_{j=0}^{J-1}(P^{p^j})^{p-1},
+\end{equation}
+there exist $v'\in\supp_U A$ and $v_{j\ell}\in\mathcal V$ such that
+\begin{equation*}
+          Bv=v'+\sum_{j=0}^{J-1}p^j\sum_{\ell=1}^{p-1}v_{j\ell}.
+\end{equation*}
+Each coordinate of $v'$ is nonnegative and strictly less than $B$.
+Thus $v$ is the ceiling in \eqref{eq:support}.
+\end{proof}
+
+Fix $q=p^j$ with $j\Ge0$ and $q\Le m$. In the decomposition
+\begin{equation}\label{eq:decompose}
+ F=\sum_{r=0}^{q-1}Y^rP_r(U,Y^q),\qquad
+ A=\sum_{r=0}^{q-1}Y^rA_r(U,Y^q),
+\end{equation}
+we have $P_r,A_r\in k[U,Z]$. By independence of $1,Y,\ldots,Y^{q-1}$
+over $K_U(Y^q)$, the quotient $A/F$ lies in $K_U(Y^q)$ exactly when
+the tuples $(A_r)$ and $(P_r)$ are proportional over $K_U(Z)$.
+
+\begin{definition}\label{def:space}
+The residue space $V_q$ is the $\F_p$-space of $A\in k[U,Y]$ satisfying
+$A_rP_t=A_tP_r$ for all $r,t$ and, for every $P_r\ne0$,
+\begin{equation}\label{eq:space}
+ \deg_Z A_r<\deg_Z P_r,\qquad \supp_U A_r\subseteq\mathcal U,\qquad
+ D_Z^{[p-1]}(A_rP_r^{p-1})=A_r^p.
+\end{equation}
+\end{definition}
+In particular $P_r=0$ implies $A_r=0$. Every $A\in V_q$ has
+$Y$-degree less than $m$ and individual $U$-degrees at most $d$.
+For any $P_r\ne0$ put $R_A=A_r/P_r$. Then $A/F=R_A(U,Y^q)$
+and the reduced denominator of $R_A$ divides all the $P_r$.
+
+\begin{lemma}\label{lem:common}
+The common monic separable irreducibles of the $P_r$ in $K_U[Z]$
+are indexed by
+\begin{equation}\label{eq:index}
+             I_q=\{h:\deg_Y h>0,\ q_h\Le q\Le M_h\}.
+\end{equation}
+For $q_h\Le q$ and $H_h(U,Z)=\sum_j h_j(U)Z^j$, put
+\begin{equation}\label{eq:common}
+ G_{h,q}(U,Z)=\sum_j h_j(U)^{q/q_h}Z^j,\qquad
+ G_{h,q}(U,Y^q)=h(U,Y)^{q/q_h}.
+\end{equation}
+The bijection sends $h\in I_q$ to the monic associate of $G_{h,q}$.
+\end{lemma}
+\begin{proof}
+A polynomial $G\in K_U[Z]$ divides all the $P_r$ if and only if
+$G(U,Y^q)$ divides $F$ in $K_U[Y]$, by applying \eqref{eq:decompose}
+to the quotient. Consequently a root of a common irreducible factor
+has the form $\beta^q$ for a geometric root $\beta$ of a unique $h$.
+
+If $q<q_h$, the minimal polynomial of $\beta^q$ is associated to
+$H_h(U,Z^{q_h/q})$. Indeed, substitution of $Y^q$ would carry a
+proper factorization to one of $h$. This minimal polynomial is
+inseparable. If $q\Ge q_h$, put $\eta=\beta^{q_h}$. Then
+$K_U(\eta)/K_U(\beta^q)$ is purely inseparable, and is also separable
+by Lemma~\ref{lem:specialization}. The two fields coincide. Thus the
+polynomial in \eqref{eq:common}, which vanishes at $\beta^q$ and has
+degree $[K_U(\eta):K_U]$, is irreducible and separable. Its substitution
+divides $F$ precisely when $q/q_h\Le e_h$. Distinct $h$ yield disjoint
+root sets by injectivity of Frobenius.
+\end{proof}
+
+\begin{proposition}\label{prop:coordinates}
+For $A\in V_q$ define the coordinates $c_h(A)$ by
+\begin{equation}\label{eq:coordinates}
+ \frac AF=\sum_{h\in I_q}c_h(A)
+           \sum_{\beta:\,h(U,\beta)=0}\frac{1}{(Y-\beta)^q},
+\end{equation}
+where each geometric root occurs once in the inner sum. The map
+$A\mapsto(c_h(A))_{h\in I_q}$ is an isomorphism of $\F_p$-spaces
+$V_q\to\F_p^{I_q}$. Denote the preimage of the unit vector at $h$
+by $A_{q,h}$. A basis of $V_q$ is computable deterministically in
+$\poly(n,d,a,\log p,s^L)$ bit operations.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:space} and Lemma~\ref{lem:poles}, $R_A$ is proper with
+simple poles and residues in $\F_p$. Its reduced denominator is
+therefore a product of distinct separable irreducibles. Conjugate
+poles have equal residues, since each residue belongs to the base
+field. By Lemma~\ref{lem:common},
+\begin{equation*}
+       R_A=\sum_{h\in I_q}c_h(A)
+                        \frac{\partial_ZG_{h,q}}{G_{h,q}}.
+\end{equation*}
+Substitution of $Y^q$ gives \eqref{eq:coordinates}. Uniqueness of
+partial fractions gives an injective linear map.
+
+For any $h\in I_q$, the coefficients of $G_{h,q}$ are relatively
+prime in $k[U]$ by primitivity of $H_h$. Thus $G_{h,q}$ divides each
+$P_r$ in $k[U,Z]$ by Gauss's lemma. Set
+\begin{equation*}
+                 A_r=(P_r/G_{h,q})\,\partial_ZG_{h,q}.
+\end{equation*}
+For $P_r\ne0$ the $Z$-degree drops and no individual $U$-degree
+increases. All residues are one. Since $\supp_U P_r\subseteq\mathcal V$,
+Lemma~\ref{lem:poles} gives \eqref{eq:space}. Thus $A=A_{q,h}$.
+
+The allowed coefficients in Definition~\ref{def:space} give at most
+$am s^L$ scalar unknowns over $\F_p$, since the sum of the degrees
+$\deg_Z P_r$ over nonzero $P_r$ is at most $m$. Frobenius on $k$ is
+$\F_p$-linear with matrix obtained by powering basis elements.
+Consequently coefficient comparison gives a linear system over
+$\F_p$. Forming $P_r^{p-1}$ takes at most $s^{p-1}$ products of
+terms, and raising $A_r$ to the $p$-th power scales exponents
+and applies Frobenius to coefficients. Enumeration of the support,
+construction of the system and elimination have the stated cost,
+since $p\Le2^{p-1}\Le s^L$.
+\end{proof}
+
+\subsection{Separation of irreducible factors}\label{sec:separation}
+The basis of $V_q$ is known, but the coordinates $c_h$ are indexed
+by unknown irreducible factors. We recover their values on the basis
+one weight at a time by testing divisibility in $K_U[Y]$.
+
+\begin{lemma}\label{lem:division}
+For $P\in k[U,Y]$ of individual degrees at most $d(d+1)$ with $b_0$
+terms, divisibility by $F$ in $K_U[Y]$ can be decided deterministically
+in $\poly(n,d,a,\log p,b_0,s^L)$ bit operations. For a linear
+combination of such polynomials, linear equations in the multipliers
+can be obtained at the same cost with $b_0$ the total number of
+terms supplied.
+\end{lemma}
+\begin{proof}
+Put $D=d(d+1)$, $b=B^2>D$ and $c=[Y^m]F$. For the reversed polynomials
+$F^*=Y^mF(U,Y^{-1})$ and $P^*=Y^DP(U,Y^{-1})$, compute
+\begin{equation*}
+              R=P^*(F^*)^{b-1}\bmod Y^{D-m+1}.
+\end{equation*}
+If $P=FQ$ in $K_U[Y]$, then $Y^{D-m}Q(U,Y^{-1})$ is a polynomial
+of degree at most $D-m$. Since $(F^*)^b\equiv c^b\bmod Y^b$, it
+follows that $R=c^bY^{D-m}Q(U,Y^{-1})$. The necessary and sufficient
+condition is therefore the polynomial identity
+\begin{equation*}
+                     c^bP=FY^{D-m}R(U,Y^{-1}),
+\end{equation*}
+as $c$ is a unit of $K_U$.
+
+Since $b=p^{2J}$, the expansion in \eqref{eq:digit-product} uses
+at most $s^{2L}$ products of terms for $(F^*)^{b-1}$. Frobenius
+powers preserve the number of terms, and $b\Le(pd)^2$ gives exponent
+lengths $O(\log(2pd))$. Both sides of the test are linear
+in $P$. Computing them on the given polynomials and comparing
+coefficients on the union of the resulting supports proves both
+claims.
+\end{proof}
+
+For fixed $q$ the weights in \eqref{eq:index} define a filtration
+of $V_q$ by
+\begin{equation}\label{eq:filtration}
+ V_{\Ge M}=\bigcap_{h\in I_q,\ M_h<M}\ker c_h,
+                     \qquad q\Le M\Le m+1.
+\end{equation}
+Its endpoints are $V_{\Ge q}=V_q$ and $V_{\Ge m+1}=0$.
+
+\begin{lemma}\label{lem:tests}
+Let $q\Le M\Le m$, $A\in V_q$ and $b\in\F_p$. For $N_0\in V_{\Ge M}$
+the divisibility
+\begin{equation}\label{eq:value-test}
+ F\mid N_0\bigl(D_Y^{[M-q]}A-bD_Y^{[M]}F\bigr)^q
+                              \quad\text{in }K_U[Y]
+\end{equation}
+holds if and only if $c_h(N_0)=0$ for every $h\in I_q$ with
+$M_h=M$ and $c_h(A)\ne b$. In particular, for $A=0$ and $b=1$
+the solution space is $V_{\Ge M+1}$.
+\end{lemma}
+\begin{proof}
+For any $N_0\in V_q$ and $P\in K_U[Y]$, the condition $F\mid N_0P^q$ is equivalent
+to the vanishing of $P$ at every geometric root of every $h$ with
+$c_h(N_0)\ne0$. Indeed, by \eqref{eq:coordinates} these are precisely
+the poles of $N_0/F$, all of order $q$.
+
+Now let $N_0\in V_{\Ge M}$ and put $P=D_Y^{[M-q]}A-bD_Y^{[M]}F$.
+At each pole $\beta$ of $N_0/F$, the order of $A$ is at least
+$M_h-q$ by \eqref{eq:coordinates}. If $M_h>M$, both terms of $P$
+vanish at $\beta$. If $M_h=M$, comparison at order $M-q$ in
+$A=F(A/F)$ gives
+\begin{equation*}
+    P(\beta)=(c_h(A)-b)(D_Y^{[M]}F)(\beta).
+\end{equation*}
+The last factor is nonzero. This proves the criterion. For $A=0$
+and $b=1$ it removes every coordinate of weight $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:units}
+For every power $q\Le m$ of $p$, the list of pairs
+$(A_{q,h},M_h)$ indexed by $h\in I_q$ can be computed deterministically in
+$\poly(n,d,a,\log p,s^L)$ bit operations.
+\end{proposition}
+\begin{proof}
+Fix $q$ and compute a basis $A_1,\ldots,A_t$ of $V_q$ by
+Proposition~\ref{prop:coordinates}. There is nothing to compute if
+$t=0$. Otherwise start with $V_{\Ge q}=V_q$ and apply
+\eqref{eq:value-test} with $A=0$ and $b=1$ successively for
+$M=q,\ldots,m$ to obtain \eqref{eq:filtration}.
+The classes of the $A_{q,h}$ of weight $M$ form a basis of
+$V_{\Ge M}/V_{\Ge M+1}$. Each test descends to the quotient since
+its solution space contains $V_{\Ge M+1}$ by Lemma~\ref{lem:tests}.
+
+Start with each nonzero quotient and the empty tuple. At step $j$,
+$1\Le j\Le t$, replace each surviving subspace by its $p$ separate
+intersections with the solution spaces for $A=A_j$, one for each
+$b\in\F_p$. Discard zero intersections and append the corresponding
+$b$ to the tuple of each remaining intersection. By induction, the
+subspace for a tuple $(b_1,\ldots,b_j)$ has as basis
+the classes associated to the $h$ of weight $M$ satisfying
+$c_h(A_i)=b_i$ for $1\Le i\Le j$. Thus at most $t$ subspaces survive
+at any stage, summed over the weights.
+
+The functionals $c_h$ are distinct, so their values on the whole
+basis separate them. The final tuples are the rows of the invertible
+matrix $(c_h(A_j))_{h,j}$, each with its weight. Its inverse expresses
+the $A_{q,h}$ in the computed basis.
+
+There are at most $m$ powers and $t=|I_q|\Le m$. Each basis vector
+has at most $(d+1)s^L$ terms. Hasse derivatives and Frobenius powers
+do not increase this number. Each test uses a bounded number of
+products per basis vector, with individual degrees at most
+$d+qd\Le d(d+1)$. Thus $b_0=\poly(d,s^L)$ across the whole basis.
+Lemma~\ref{lem:division} supplies the linear systems,
+which are solved over $\F_p$ in the given basis of $k$. The number
+of trials per subspace is $p\Le s^L$.
+\end{proof}
+
+A factor can index several spaces on one axis. Its numerator at the
+least admissible power identifies the same factor on other axes.
+
+\begin{proposition}\label{prop:matching}
+The numerators of Proposition~\ref{prop:units} on all axes can be
+partitioned by their irreducible factors over $k$ in
+$\poly(n,d,a,\log p,s^L)$ deterministic bit operations. The partition
+gives $e_h$ for each $h$ and, whenever $\deg_i h>0$, the power
+$q_{i,h}$ from \eqref{eq:weights} and the numerator
+\begin{equation}\label{eq:minimal}
+                       N_{i,h}=\frac Fh D_i^{[q_{i,h}]}h.
+\end{equation}
+\end{proposition}
+\begin{proof}
+On one axis different weights distinguish factors. For two entries
+$A_{q,h},A_{q',g}$ of the same weight $M$ in
+Proposition~\ref{prop:units}, we have $q,q'\Le M$ and
+\begin{equation*}
+ h=g\quad\Longleftrightarrow\quad
+ F\nmid A_{q,h}\bigl(D_Y^{[M-q']}A_{q',g}\bigr)^q
+                                      \quad\text{in }K_U[Y].
+\end{equation*}
+Both here and across axes we use the pole criterion in the proof of
+Lemma~\ref{lem:tests}. With $N_0=A_{q,h}$ it suffices to evaluate
+the indicated derivative at the roots of $h$. There $A_{q',g}$ has
+order $M-q'$ if $g=h$ and at least $M$ otherwise.
+
+In each class the smallest power is $q_h$ by \eqref{eq:index}, so
+$e_h=M/q_h$. At this power $G_{h,q_h}=H_h$. Taking the coefficient of
+$T^{q_h}$ in $H_h(U,Y^{q_h}+T^{q_h})$ gives
+$D_Y^{[q_h]}h=(\partial_ZH_h)(U,Y^{q_h})$. Thus
+$A_{q_h,h}=N_{i,h}$ by the construction in
+Proposition~\ref{prop:coordinates}.
+
+For distinct axes $i,j$ take $h,g$ with $\deg_i h>0$ and $\deg_j g>0$.
+Put $q=q_{i,h}$ and $M=e_hq$. Then
+\begin{equation*}
+ h=g\quad\Longleftrightarrow\quad
+ F\nmid N_{i,h}\bigl(D_i^{[M-q]}N_{j,g}\bigr)^q
+                                \quad\text{in }k(X_{-i})[X_i].
+\end{equation*}
+Now take $N_0=N_{i,h}$. For $g\ne h$ the numerator $N_{j,g}$ is divisible by
+$h^{e_h}$ and hence has order at least $M$ at every $X_i$-root
+of $h$. For $g=h$ the derivative $D_j^{[q_{j,h}]}h$ is nonzero by
+separability on axis $j$ and has smaller $X_j$-degree than $h$.
+It is therefore relatively prime to $h$ over $k(X_{-i})$ by
+primitivity and Gauss's lemma. Thus $N_{j,h}$ has order exactly
+$M-q$ at each such root, proving the equivalence.
+
+Every nonconstant factor occurs on at least one axis. There are at
+most $Nd^2$ entries, since each axis has at most $d$ powers and each
+power contributes at most $d$ numerators.
+Each tested product has individual degrees at most $d+d^2$ and at
+most $(d+1)^2s^{2L}$ terms. Hence
+Lemma~\ref{lem:division} gives the cost bound.
+\end{proof}
+
+\subsection{Specialization}\label{sec:specialization}
+A specialization can identify several geometric roots, and the
+corresponding terms in a logarithmic derivative can cancel in
+characteristic $p$. The sum taken separately for each multiplicity
+detects every such identification. For $1\Le M\Le m$ put
+$Q_M=p^{\nu_p(M)}$ and define
+\begin{equation}\label{eq:collision-sum}
+ C_M(F)=\sum_{h:\,M_h=M}A_{Q_M,h}
+       =F\sum_{\beta:\,\ord_\beta F=M}\frac{1}{(Y-\beta)^{Q_M}},
+\end{equation}
+where $\ord_\beta F$ denotes root multiplicity in $Y$, and each
+distinct geometric root occurs once. The equality follows from
+\eqref{eq:coordinates}, since $q_h\mid Q_M$ when $M_h=M$.
+In particular Proposition~\ref{prop:units} computes $C_M(F)$ on the
+given axis without any comparisons between powers or axes.
+
+\begin{lemma}\label{lem:collision}
+Let a bar denote specialization of one variable of $U$ to a value
+in $k$ for which $\deg_Y\overline F=m$. The number of distinct
+geometric roots in $Y$ is preserved if and only if
+\begin{equation}\label{eq:collision}
+          \overline{C_M(F)}=C_M(\overline F)\qquad(1\Le M\Le m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $M_h=M$ and $q=Q_M$, Proposition~\ref{prop:coordinates} gives
+\begin{equation*}
+       \frac{A_{q,h}}{F}
+             =\frac{(\partial_ZG_{h,q})(U,Y^q)}{G_{h,q}(U,Y^q)}.
+\end{equation*}
+The denominator remains nonzero by \eqref{eq:common} and preservation
+of degree. With repetitions, the roots of $\overline G_{h,q}$ are
+the $(q/q_h)$-th powers of those of $\overline H_h$. Thus the
+specialized logarithmic derivative contributes $(Y-\beta)^{-q}$ once
+for every entry $\beta$ of weight $M$ arising from $h$ in the
+partition of Lemma~\ref{lem:specialization}. This expression is
+valid even if a repeated term has total coefficient zero in $k$.
+
+If no roots merge, summing over $h$ gives
+$\overline{C_M(F)}/\overline F=C_M(\overline F)/\overline F$ for
+each $M$. Otherwise let $\delta$ be a root obtained by merging
+at least two entries and take $M=\ord_\delta\overline F$. All entries
+at $\delta$ had weights strictly below $M$. Hence
+$\overline{C_M(F)}/\overline F$ is regular there, whereas
+$C_M(\overline F)/\overline F$ has a pole of order $Q_M$ with leading
+coefficient one.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptional}
+At most $d+2d^3$ values of a single parameter in $U$ lower the
+$Y$-degree of $F$ or the number of distinct geometric roots in $Y$.
+\end{lemma}
+\begin{proof}
+Over the distinct factors $h$ of positive $Y$-degree put
+$q_*=\max_h q_h$ and $P(U,Z)=\prod_h G_{h,q_*}(U,Z)$. By
+\eqref{eq:common} its roots are exactly the $q_*$-th powers of the
+distinct geometric roots of $F$, each once. Thus
+$\deg_Z P\Le d$. In each parameter the degree is at most $d^2$,
+since $q_*\Le d$ and the corresponding degrees of the distinct
+factors sum to at most $d$.
+
+Consider the polynomial
+\begin{equation*}
+              E=([Y^m]F)\,\Res_Z(P,\partial_ZP).
+\end{equation*}
+It is nonzero by separability and has degree at most $d+2d^3$ in the
+parameter, by the Sylvester determinant of order at most $2d-1$.
+When $E$ remains nonzero, every $h$ retains its $Y$-degree and $P$
+retains its $Z$-degree. The specialized $P$ has no common root with
+its derivative. The description of its roots with repetitions now
+precludes any merger. The bound follows by regarding $E$ as a
+univariate polynomial over the field of the other parameters.
+\end{proof}
+
+\begin{proposition}\label{prop:center}
+Given the $W$ points in \eqref{eq:points}, a separating center can
+be found deterministically in $\poly(n,d,a,\log p,s^L)$ bit
+operations without univariate factorization.
+\end{proposition}
+\begin{proof}
+Assign the coordinates successively, requiring the specialization of
+$F$ to remain nonzero. For each $i$ maintain also the specialization
+omitting the assignment of $X_i$ and require it to retain its original
+degree and number of distinct geometric roots in $X_i$.
+
+For each trial value of the next coordinate test nonvanishing and
+degrees directly. For every affected axis compute the sums in
+\eqref{eq:collision-sum} before and after the assignment and compare
+their coefficient tables as in \eqref{eq:collision}. By
+Lemma~\ref{lem:collision} these tests are necessary and sufficient.
+Keeping the current specialization of $F$ nonzero excludes at most
+$d$ values. Together with this condition,
+Lemma~\ref{lem:exceptional} bounds the total number excluded by
+$d+N(d+2d^3)<W$. Hence the assignment extends to all coordinates.
+The resulting point satisfies Definition~\ref{def:center}. All
+specializations have at most $s$ terms, and the cost follows from
+Proposition~\ref{prop:units} and the polynomial bound on $W$.
+\end{proof}
+
+At a separating center $\alpha$, write $|_i$ for restriction to the
+$i$-th coordinate line. For the numerator in \eqref{eq:minimal},
+a label $(i,u)$ belongs to $h$ precisely when
+\begin{equation}\label{eq:assignment}
+                  \ord_u(N_{i,h}|_i)<\ord_u F_i,
+\end{equation}
+with $\ord_u0=+\infty$. Indeed, $H_h(\alpha_{-i},Z)$ has only simple
+roots. The restriction of $N_{i,h}/F=D_i^{[q_{i,h}]}h/h$ therefore has
+poles of order $q_{i,h}$ at the roots of $h|_i$ and is regular elsewhere.
+The numerator used for assignment may have $ms^L$ terms. The
+equation required in Definition~\ref{def:data} can be obtained
+directly from the original support.
+
+\begin{lemma}\label{lem:sparse}
+Given $F,\alpha$, a label $(i,u)$ of $h$ and the integers $q=q_{i,h}$
+and $e=e_h$, a polynomial $S$ with at most $s$ terms and individual
+degrees at most $d$ satisfying \eqref{eq:simple} is computable in
+$\poly(n,s,d,a,\log p)$ deterministic bit operations.
+\end{lemma}
+\begin{proof}
+Write $e=rw$ with $r=p^{\nu_p(e)}$ and put $Q=qr$. Group the terms
+according to their $U$-exponents modulo $r$ and their $Y$-exponents
+modulo $Q$,
+\begin{equation}\label{eq:groups}
+       F(U,Y)=\sum_{\mathbf b,c}U^{\mathbf b}Y^c
+                                B_{\mathbf b,c}(U,Y^q)^r.
+\end{equation}
+For the least nonnegative residues $\mathbf b,c$, a term
+$\lambda U^{r\mathbf j+\mathbf b}Y^{Q\ell+c}$ contributes
+$\lambda^{1/r}U^{\mathbf j}Z^\ell$ to $B_{\mathbf b,c}$, uniquely
+since Frobenius is bijective on $k$. Decomposing $F/h^e$ and
+multiplying by $h^e=(H_h(U,Y^q)^w)^r$ shows that $H_h^w$ divides
+each $B_{\mathbf b,c}$ in $k[U,Z]$.
+
+Let $\beta$ be the class of $V$ in $k[V]/(u(V))$ and put
+$\gamma=\beta^q$. At $\gamma$ each $B_{\mathbf b,c}(\alpha_{-i},Z)$
+has order at least $w$, with equality for some pair. Otherwise
+each term of \eqref{eq:groups} on the line would be divisible by
+\begin{equation*}
+            (Y^q-\gamma)^{r(w+1)}=(Y-\beta)^{qe+Q},
+\end{equation*}
+contradicting $\ord_\beta F_i=qe$. Select such a pair by expansion
+at $\gamma$ and take $S=D_Z^{[w-1]}B_{\mathbf b,c}$. By
+\eqref{eq:hasse} at least one of the $w$ factors $H_h$ remains
+undifferentiated in every term, so $H_h\mid S$. Moreover,
+\begin{equation*}
+ (\partial_Z S)(\alpha_{-i},\gamma)
+        =w(D_Z^{[w]}B_{\mathbf b,c})(\alpha_{-i},\gamma)\ne0,
+\end{equation*}
+since $p\nmid w$. The same holds for all conjugates of $\beta$.
+
+Only the nonempty groups are formed. Taking coefficient roots by
+inverse Frobenius, computing the orders in $k[V]/(u)$ and applying
+the Hasse derivative have the asserted cost since $r,Q\Le d$.
+Each input term yields at most one term of $S$ and no individual
+degree increases.
+\end{proof}
+
+\begin{proposition}\label{prop:finite}
+If $k$ contains the given $W$ points of \eqref{eq:points}, the
+factorization \eqref{eq:reconstruction} over $k$ can be computed
+deterministically with at most $N$ univariate factorizations of
+degrees at most $d$ over $k$ and $\poly(n,d,a,\log p,s^L)$ further
+bit operations. The division-free circuits over $k$ have constant
+depth and polynomial size and formal degree in $n,s,d$.
+\end{proposition}
+\begin{proof}
+Use Propositions~\ref{prop:matching} and~\ref{prop:center} on $F$.
+Factor each $F_i$ once and apply \eqref{eq:assignment} by univariate
+division after specializing the computed numerators. The resulting
+partition, powers and multiplicities, together with the equations
+from Lemma~\ref{lem:sparse}, give the data of
+Definition~\ref{def:data}. Proposition~\ref{prop:reconstruction}
+applies with the original sparsity bound $s$ on the equations. It
+gives the scalar $F(\alpha)$ and the normalized irreducibles with
+the stated circuit bounds in $\poly(n,s,d)$ field operations.
+\end{proof}
+
+\subsection{Descent to the prime field}
+A separating center need not exist over $\F_p$. For example,
+$(X^p-Y)(Y^p-X)$ has two distinct geometric roots in $X$ over
+$\F_p(Y)$, but both specialize to $b$ whenever $Y=b\in\F_p$.
+Over the extension used for separation and interpolation, an
+irreducible factor over $\F_p$ may split into a Frobenius orbit
+of factors. Normalization at the center introduces one scalar per orbit.
+
+\begin{lemma}\label{lem:field}
+A field $k$ of degree $a=\max\{1,\lceil\log_p W\rceil\}$ over
+$\F_p$, a power basis with multiplication table and $W$ distinct
+points of $k$ can be constructed deterministically in
+$\poly(n,d,\log p)$ bit operations. For $p\Ge W$ one may take
+$k=\F_p$. Otherwise $|k|<W^2$.
+\end{lemma}
+\begin{proof}
+If $p\Ge W$, use the first $W$ residues. In the remaining case
+$W\Le p^a<pW<W^2$. The roots of $Z^{p^a}-Z$ in an algebraic
+closure form a field of order $p^a$, by separability and closure
+under field operations. Each proper subfield is the root set of
+$Z^{p^i}-Z$ for a proper divisor $i$ of $a$. Their union has size
+at most $\sum_{i=1}^{\lfloor a/2\rfloor}p^i<p^a$, so some element
+has degree $a$.
+
+It therefore suffices to enumerate monic polynomials of degree $a$
+over $\F_p$ and test divisibility by the monic polynomials of degrees
+$1$ through $\lfloor a/2\rfloor$. Both enumerations have length
+polynomial in $W$. Reduction modulo the first irreducible found
+gives the multiplication table, and enumeration in the power basis
+supplies the points.
+\end{proof}
+
+In the univariate step, the fixed space method of
+\citet{Ber67,Ber70} with the $p$-th power map restricts the search
+for values to $\F_p$ even over an extension.
+
+\begin{lemma}\label{lem:finite-univariate}
+Over $k$, complete factorization of a nonzero univariate polynomial
+of degree at most $d$ takes $\poly(d,a,p)$
+deterministic bit operations.
+\end{lemma}
+\begin{proof}
+Set aside the leading coefficient. If the input is nonconstant,
+normalize it to a monic polynomial $g$ and compute the kernel
+of $x\mapsto x^p-x$ on $k[Y]/(g)$ over $\F_p$. Write
+$g=\prod_j u_j^{b_j}$ with distinct monic irreducibles $u_j$.
+By the Chinese remainder theorem the kernel has one copy of $\F_p$
+per component. A fixed element modulo $u_j^{b_j}$ reduces to a
+scalar in $\F_p$ modulo $u_j$. The difference is a Frobenius-fixed
+nilpotent, hence zero.
+
+For every kernel basis element $v$ and $c\in\F_p$, split each current
+factor by its gcd with $v-c$ and the complementary quotient, discarding
+constants. The gcd retains a primary power in full when $v$ has value
+$c$ on that component and omits it otherwise. The fixed space permits
+independent values on the primary components, so a basis distinguishes any two
+of them. The resulting factors are precisely the $u_j^{b_j}$.
+
+As long as the derivative of a primary power vanishes, extract its
+$p$-th root by dividing exponents by $p$ and applying
+$x\mapsto x^{p^{a-1}}$ to the coefficients. The remaining exponent
+is prime to $p$ by separability of $u_j$. Division by the gcd with
+the derivative now gives $u_j$, and the original degree of the
+primary power divided by $\deg u_j$ gives $b_j$. The linear system
+has dimension at most $ad$. Only the search over $c$ requires
+$p$ trials.
+\end{proof}
+
+An orbit product of the normalized factors in \eqref{eq:reconstruction}
+is a scalar multiple of an irreducible over $\F_p$. Its coordinates
+in a basis of $k$ recover an associate over $\F_p$ directly.
+
+\begin{lemma}\label{lem:orbits}
+Let $F\in\F_p[X]$ and let $b_1=1,b_2,\ldots,b_a$ be the given
+basis of $k$ over $\F_p$. Given a separating center $\alpha\in k^N$ and the
+factorization over $k$ of Proposition~\ref{prop:reconstruction}, one
+can compute the complete factorization over $\F_p$ deterministically
+in $\poly(n,s,d,a,\log p)$ bit operations. The output circuits over
+$\F_p$ are division-free and have depth $O(\log(2+nsd))$. Their size
+and formal degree are polynomial in $n,s,d,a$.
+\end{lemma}
+\begin{proof}
+Let $\sigma$ act on coefficients by $x\mapsto x^p$ and fix the
+variables. Since $\sigma F=F$, it permutes the associate classes
+of irreducible factors over $k$ and preserves their multiplicities.
+For each $U_h=h/h(\alpha)$ find a nonconstant line restriction
+$U_h|_i$ by testing the coordinate lines. Applying $\sigma$ to the
+circuit constants gives a circuit for $\sigma U_h$. Restrict it to the $i$-th line through
+$\alpha$, leaving $\alpha$ fixed. If $g$ is associated to $\sigma h$,
+then $(\sigma U_h)|_i$ is proportional to $U_g|_i$. No other factor has
+this property, since distinct factors of positive $X_i$-degree have
+disjoint root sets on the line by Lemma~\ref{lem:specialization}.
+The formal degree bounds permit these comparisons by dense univariate
+arithmetic in polynomial time.
+
+For each orbit $\mathcal O$, let $r$ be the product of its irreducible
+representatives normalized to have leading coefficient one in a fixed
+monomial order. Frobenius permutes these representatives, so
+$r\in\F_p[X]$. A proper nonconstant divisor over $\F_p$ would select
+a proper nonempty invariant subset of $\mathcal O$ by unique
+factorization over $k$. Thus $r$ is irreducible over $\F_p$.
+
+Write the orbit product in the given basis as
+\begin{equation*}
+   V=\prod_{h\in\mathcal O}U_h=\frac{r}{r(\alpha)}
+      =\sum_{j=1}^a b_jV_j,\qquad V_j\in\F_p[X].
+\end{equation*}
+Each $V_j$ is the $j$-th coordinate of $1/r(\alpha)$ times $r$.
+Since $V(\alpha)=1$, some $V_j(\alpha)$ is nonzero. Choose such a
+$j$ by evaluation and output $V_j=V_j(\alpha)V$ with the common
+multiplicity on the orbit. Divide $F(\alpha)$ by the product of the
+chosen values $V_j(\alpha)$ raised to their multiplicities. The
+resulting scalar lies in $\F_p$ since $F$ and the output factors do.
+
+To compute the $V_j$, start with the circuit for $V$, a product of
+at most $nd$ constant-depth circuits of polynomial size and formal
+degree in $n,s,d$. Balance every product as a binary tree. This
+preserves formal degree and gives depth $O(\log(2+nsd))$. Represent
+each gate by its $a$ coordinate polynomials. Expand constants in
+the basis and place variables in the first coordinate. Sums are
+coordinatewise, and a binary product is given by
+\begin{equation*}
+    z_\ell=\sum_{i,j}m_{ij\ell}x_i y_j,\qquad
+    b_i b_j=\sum_\ell m_{ij\ell}b_\ell,\qquad m_{ij\ell}\in\F_p.
+\end{equation*}
+Each product uses constant depth and polynomially many wires in $a$,
+since sums have unbounded fan-in. At a gate of formal degree $w$
+each coordinate has formal degree at most $2w-1$ by induction. At a
+product the bounds for the two inputs sum to $2w-2$, with one further
+unit for the structure constant. At a sum the maximum suffices.
+These operations produce all the coordinate circuits within the
+stated bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prime}]
+Remove the monomial in \eqref{eq:monomial}. A constant remainder
+gives the scalar directly. Otherwise take the field of
+Lemma~\ref{lem:field}, with $a=O(\log(2+n+d))$. Apply
+Proposition~\ref{prop:finite}, using Lemma~\ref{lem:finite-univariate}
+for at most $n$ univariate factorizations. Apply Lemma~\ref{lem:orbits}
+and restore the variable factors. Since $a=O(\log(2+n+d))$, the
+circuit size and formal degree are polynomial in $n,s,d$.
+
+Since $p\Le s^L$ for a nonconstant remainder, the univariate cost is
+absorbed in the bound of Proposition~\ref{prop:finite}. Including
+monomials, the bit cost for arbitrary $p$ is
+\begin{equation}\label{eq:prime-cost}
+       s^{O((p-1)\lceil\log_p(d+1)\rceil)}\poly(n,d,\log p),
+\end{equation}
+with absolute constants. For fixed $p$ this is
+$s^{O_p(\log(d+1))}\poly(n,d)$, as claimed.
+\end{proof}
+
+For $p>d$, Proposition~\ref{prop:sections} bounds the exponent of $s$
+independently of $p$.
+
+\begin{corollary}\label{cor:uniform}
+Let $p$ be a prime given in binary. The factorization of
+Theorem~\ref{thm:prime} requires at most $n$ univariate factorizations
+over $\F_p$ of degree at most $d$ and $s^{O(d)}\poly(n,d,\log p)$
+further bit operations. The total deterministic bit complexity is
+$s^{O(d)}\poly(n,d,p)$ with absolute constants.
+\end{corollary}
+\begin{proof}
+The monomial case is immediate. For $p\Le d$ the integer $J$ in
+\eqref{eq:digits} satisfies $J\Ge2$, $p^{J-1}\Le d$ and
+$J\Le2p^{J-2}$ by induction starting at two. Hence
+$(p-1)J\Le2p^{J-1}\Le2d$. The bound \eqref{eq:prime-cost} includes
+all univariate work in this case.
+
+For $p>d$ use the field of Lemma~\ref{lem:field} and
+Propositions~\ref{prop:sections} and~\ref{prop:reconstruction},
+followed by the same descent. Field elements require
+$O(\log p+\log(2+n+d))$ bits, so \eqref{eq:section-cost} gives
+the asserted cost apart from univariate factorization. If $p<W$,
+Lemma~\ref{lem:finite-univariate} bounds even the univariate work
+over $k$ by $\poly(n,d)$ bit operations. If $p\Ge W$, the calls are
+over $\F_p$ itself. Charging them by the same lemma gives the bound
+polynomial in the numerical value of $p$.
+\end{proof}

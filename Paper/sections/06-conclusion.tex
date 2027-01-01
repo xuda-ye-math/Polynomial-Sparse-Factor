@@ -1,0 +1,30 @@
+\section{Conclusion}
+For fixed individual degree $d$, Theorems~\ref{thm:rational}
+and~\ref{thm:prime} give deterministic polynomial-time factorization
+over $\Q$ and each fixed $\F_p$. The respective exponents of $s$
+are $O(d)$ and $O_p(\log d)$. If each variable occurs with
+at most $t$ distinct exponents, Corollary~\ref{cor:exponents}
+gives the bound $(2+sd)^{O(t)}\poly(n,H)$ over $\Q$.
+When $p$ is part of the input, Corollary~\ref{cor:uniform}
+gives the bound $s^{O(d)}\poly(n,d,p)$ over $\F_p$.
+
+Over $\Q$, computing all irreducible factors in expanded form in
+$s^{O(\log d)}\poly(n,d,H)$ bit operations is impossible.
+Proposition~\ref{prop:rational-expansion} gives inputs for which
+one irreducible factor alone has $s^{\Omega(d^{1/3}/\log d)}$ terms.
+The circuit output of Theorems~\ref{thm:rational} and~\ref{thm:prime}
+has length polynomial in $\ell$ and $d$. We conjecture that
+factorization with this output is fixed-parameter tractable in $d$.
+
+\begin{conjecture}\label{conj:fpt}
+Let $K$ be $\Q$ or a fixed prime field. There is a deterministic
+algorithm that, given a nonzero sparse polynomial over $K$ of
+individual degree $d$ and input bit length $\ell$, computes its
+complete irreducible factorization in $g_K(d)\ell^C$ bit operations
+for some computable function $g_K$ and absolute constant $C$.
+It returns one division-free arithmetic circuit over $K$ for each
+irreducible factor up to association, all multiplicities and the
+corresponding scalar.
+\end{conjecture}
+
+The conjecture remains open even over $\F_2$.

@@ -1,0 +1,139 @@
+\section{Introduction}\label{sec:introduction}
+For a fixed number of variables, deterministic polynomial-time
+algorithms for factoring dense polynomials over $\Q$ and over fixed
+finite fields follow from the multivariate reductions of
+\citet{Kal85,Len85} and the univariate algorithms of \citet{LLL82}
+and \citet{Ber67,Ber70}. A polynomial in $n$ variables of
+individual degree $d$ has a dense coefficient array of
+size $(d+1)^n$, even if only $s$ of its entries are nonzero. In the
+sparse representation one specifies just these $s$ coefficients and
+their exponent vectors. We study deterministic factorization for
+sparse inputs of bounded individual degree and arbitrarily many
+variables. All logarithms are binary unless indicated otherwise.
+
+The sparsity of a polynomial need not be preserved under factorization.
+In their work on randomized sparse factorization, \citet{GK85} gave
+an algorithm with polynomial dependence on the sparsity of the output
+and exhibited polynomials with much denser irreducible factors.
+For $d\Ge2$ and $s=2^{m+1}$ with $m\Ge1$, a variant of their
+construction gives an $s$-term polynomial over any field with an
+irreducible factor having $(s/2)^{\log d}+1$ terms
+(Proposition~\ref{prop:expanded}). Thus the exponent of $s$ needed
+to write the expanded factors is unbounded as $d$ increases.
+
+For sparse inputs, \citet{SV10} gave a deterministic polynomial-time
+factorization algorithm in the multilinear case and \citet{Vol17}
+treated individual degree at most two. For general $d$ and
+$n\Ge2$, \citet[Theorems~1 and~2 and Remark~1.3]{BSV20} proved that
+every factor has at most $s^{O(d^2\log n)}$ terms and gave a
+deterministic quasipolynomial-time algorithm for fixed $d$.
+Under the additional hypothesis that the Newton polytope of the
+input or of the factor is symmetric, \citet[Theorem~1.4]{BHS26}
+obtained the bound $(d+1)s^{O(d)}$. Their Theorem~1.3 gives examples
+in characteristic zero with a factor having
+$s^{\Omega(d^{1/3}/\log d)}$ terms.
+
+Arithmetic circuits allow a factor to be represented independently
+of the size of its expansion. In characteristic zero, \citet{Kal89}
+bounded the circuit size of factors polynomially in the degree and
+circuit size of the input. For factors of sparse polynomials of
+individual degree $d\Ge1$, \citet{Oliveira15} obtained depth-seven
+formulas of size $\poly((dn)^d,s)$. For rational polynomials of
+polynomially bounded degree given
+by polynomial-size constant-depth circuits,
+\citet[Theorem~5.2]{BKRSS25} gave a deterministic subexponential-time
+factorization algorithm. \citet[Theorems~1.1 and~5.2]{BKRSST26}
+proved closure under factorization for constant-depth circuits in
+characteristic zero and obtained constant-depth output in the
+rational factorization algorithm. Over a finite field of characteristic
+$p$, their Theorem~1.3 gives a circuit over the algebraic closure
+for $h^{p^{\nu_p(e)}}$ when $h$ has multiplicity $e$, where $\nu_p(e)$
+is the $p$-adic valuation of $e$.
+
+For bounded individual degree, two recent results give deterministic
+algorithms for listing divisors. Here divisors are taken up to scalars
+after removing the largest monomial dividing the input, and the bounds
+omit the costs of field arithmetic and univariate factorization.
+\citet[Theorems~1.9 and~1.12]{CS26} compute all divisors with at
+most $s$ terms in time $\poly(n,d!,s^d)$. Their bound for complete
+irreducible factorization is $\poly(n,s^{d^2\log n})$ for $n\Ge2$.
+In characteristic zero or greater than $d$,
+\citet[Theorem~1.1 and Remarks~1.2--1.4]{BKRS26} construct in time
+$\poly(n,d!,s^d)$ a list of constant-depth circuits containing a
+representative of every divisor. The circuits may use an extension
+field, and the list may contain nondivisors. The authors ask how to
+eliminate the extra entries and how to extend the result to small
+characteristic \citep[Section~6]{BKRS26}.
+
+We give deterministic polynomial-time algorithms for complete
+irreducible factorization at every fixed individual degree over
+$\Q$ and over each fixed prime field. The output contains exactly one
+circuit for each irreducible factor up to association, with no bound
+assumed on the sparsity of the factors. We allow unbounded fan-in and
+measure circuit size by the number of wires, counted with
+multiplicity. The running times include the cost of writing the output.
+
+\begin{maintheorem}\label{thm:rational}
+Let $f\in\Q[X_1,\ldots,X_n]$ be nonzero and given by its $s$ terms.
+Let $d=\max_i\deg_{X_i} f$ and let $H$ be the maximum bit length of the
+numerators and denominators of its coefficients in lowest terms. A deterministic
+algorithm computes the complete irreducible factorization of $f$ over
+$\Q$, including all multiplicities and the corresponding scalar.
+Its bit complexity is
+\begin{equation*}
+                   s^{O(d)}\poly(n,d,H).
+\end{equation*}
+The algorithm returns each factor as a constant-depth division-free
+circuit over $\Q$. Its size and formal degree are polynomial in $n,s,d$.
+The scalar and all circuit constants have bit length $\poly(n,s,d,H)$.
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:prime}
+Fix a prime $p$. Let $f\in\F_p[X_1,\ldots,X_n]$ be nonzero and given by
+its $s$ terms, and let $d=\max_i\deg_{X_i} f$. A deterministic algorithm
+computes the complete irreducible factorization of $f$ over $\F_p$,
+including all multiplicities and the corresponding scalar.
+Its bit complexity is
+\begin{equation*}
+                   s^{O_p(\log d)}\poly(n,d).
+\end{equation*}
+The algorithm returns each factor as a division-free circuit over
+$\F_p$ of depth $O(\log(2+nsd))$. Its size and formal degree are
+polynomial in $n,s,d$.
+\end{maintheorem}
+
+For each fixed $p$, the $O_p(\log d)$ exponent of $s$ in
+Theorem~\ref{thm:prime} matches, up to a constant factor, the
+$\Omega(\log d)$ lower bound for writing all irreducible factors
+in expanded form over $\F_p$ (Proposition~\ref{prop:expanded}).
+This lower bound does not apply to circuit output. Over $\Q$ we
+adapt the construction of \citet{BHS26} to obtain a single
+irreducible factor with $s^{\Omega(d^{1/3}/\log d)}$ terms.
+Thus $s^{O(\log d)}\poly(n,d,H)$ time is impossible for expanded
+output over $\Q$ (Proposition~\ref{prop:rational-expansion}).
+
+Over $\Q$ the running time is also polynomial in $n,s,d,H$ whenever
+the number of distinct exponents of each variable is bounded by a
+constant, even if $d$ grows (Corollary~\ref{cor:exponents}). Over a
+fixed $\F_p$ the running time is quasipolynomial in $n,s,d$. In
+Theorem~\ref{thm:prime} the constants in $O_p$ may depend on $p$,
+but the polynomial exponents and circuit bounds are absolute.
+The algorithm recovers each irreducible itself over $\F_p$ even when
+$p$ divides its multiplicity.
+
+In asymptotic running time statements we write $\log d$ for
+$\log(d+1)$, with the latter expression covering $d=0,1$.
+Both theorems use the numerical value of $d$. Polynomial dependence
+on $\log d$ is impossible in general, even for univariate binomials
+(Propositions~\ref{prop:length} and~\ref{prop:length-rational}).
+
+After removing the largest monomial divisor, we can list all
+divisors up to scalars, each exactly once. There are at most $s^d$
+entries. The total bit cost is $s^{O(d)}\poly(n,d,H)$ over $\Q$
+and $s^{O(d)}\poly(n,d,p)$ over $\F_p$, uniformly in $p$
+(Corollary~\ref{cor:enumeration}). For the problem of
+\citet[Theorem~1.1]{BKRS26} this gives an exact list with
+constant-depth circuits over $\Q$ and logarithmic-depth circuits
+over $\F_p$. Here $d$ bounds the input degree in each variable.
+\citet[Theorem~1.7]{BKRS26} allow a larger bound for the input
+than for the factors sought.

@@ -1,0 +1,297 @@
+\section{Output size}\label{sec:output}
+Theorems~\ref{thm:rational} and~\ref{thm:prime} return one circuit
+per distinct irreducible factor. We compare the length of this output
+with the cost of listing all divisors or expanding each irreducible
+in the monomial basis.
+
+\subsection{Divisor enumeration}
+The monomial $\prod_i X_i^d$ alone has $(d+1)^n$ divisors up to
+scalars. After removal of $M(f)$, the divisor count is bounded in
+terms of $s$ and $d$ by \citet[Theorem~1.8]{CS26} and
+\citet[Theorem~5.4]{BKRS26}. We give an entropy proof of the bound
+with multiplicities.
+
+\begin{lemma}\label{lem:count}
+Write $F=f/M(f)=c\prod_h h^{e_h}$ over the input field and let
+$\tau(F)$ count divisors up to nonzero scalars. Then
+\begin{equation}\label{eq:count}
+      \sum_h e_h\Le d\log s,\qquad
+      \tau(F)=\prod_h(e_h+1)\Le s^d.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Z$ be uniform on the $s$ exponent vectors of $F$, and let
+$\mathsf H$ denote entropy in bits. For a finite law with probabilities
+$p_x$ its entropy is $-\sum_{p_x>0}p_x\log p_x$. Conditional entropy
+is the average entropy of the conditional laws.
+
+Let $I_h$ be the nonempty set of coordinates on which $h$ depends.
+Fix a value of $Z_{I_h^c}$ of positive probability. The terms with
+these outside exponents form the coefficient of an outside monomial
+when $F$ is viewed over the polynomial ring in the variables of $I_h$.
+That coefficient is divisible by $h$ since $h$ is independent of
+the outside variables. It is nonzero and cannot be a monomial, since
+the only irreducible divisors of monomials are variables up to
+scalars. Thus the conditional distribution is uniform on at least
+two points.
+
+Expand the conditional entropy in coordinate order by the chain rule
+and drop the conditions on the later outside variables. This gives
+\begin{equation*}
+   1\Le\mathsf H(Z_{I_h}\mid Z_{I_h^c})
+           \Le\sum_{i\in I_h}\mathsf H(Z_i\mid Z_1,\ldots,Z_{i-1}).
+\end{equation*}
+The chain rule follows by taking expected negative logarithms in the
+product of successive conditional probabilities. Removing conditions
+can only increase entropy by concavity of $-x\log x$.
+
+By additivity of degree each coordinate occurs in at most $d$ of
+the sets $I_h$ counted with multiplicities. Consequently
+\begin{equation*}
+ \sum_h e_h\Le
+ \sum_{i=1}^n\biggl(\sum_{h:\,i\in I_h} e_h\biggr)
+              \mathsf H(Z_i\mid Z_1,\ldots,Z_{i-1})
+         \Le d\,\mathsf H(Z)=d\log s.
+\end{equation*}
+Unique factorization and $e+1\Le2^e$ prove the remaining assertions.
+The empty product covers a constant $F$.
+\end{proof}
+
+\begin{corollary}\label{cor:enumeration}
+After complete factorization one can list exactly one circuit over
+the input field for every divisor of $F$ up to scalars. The additional
+bit cost is $\tau(F)\poly(n,s,d,H)$ over $\Q$ and
+$\tau(F)\poly(n,s,d,\log p)$ over $\F_p$. Including factorization,
+the respective costs are $s^{O(d)}\poly(n,d,H)$ and
+$s^{O(d)}\poly(n,d,p)$, the latter uniformly in $p$.
+The circuits have size polynomial in $n,s,d$
+and depth $O(1)$ over $\Q$ or $O(\log(2+nsd))$ over $\F_p$.
+\end{corollary}
+\begin{proof}
+Omit the variable factors and enumerate all tuples $(b_h)_h$ with
+$0\Le b_h\Le e_h$. For each tuple multiply $b_h$ copies of the
+representative of $h$ for every $h$. Unique factorization gives
+exactly one entry for every class. One product gate combines at
+most $nd$ copies, adding at most one layer. The empty product
+is represented by the constant one. The total bit bounds follow
+from Theorem~\ref{thm:rational}, Corollary~\ref{cor:uniform} and
+the estimate $\tau(F)\Le s^d$ in Lemma~\ref{lem:count}.
+\end{proof}
+
+For $d=p-1$ over $\F_p$, the polynomial
+$\prod_{i=1}^n(X_i^{p-1}-1)$ has $s=2^n$ terms and $nd$ distinct
+linear factors $X_i-c$ with $c\in\F_p^\times$. Thus $\tau(F)=s^d$
+in \eqref{eq:count}. To enumerate the divisors of $f$, multiply each
+entry by each monomial divisor of $M(f)$ and charge the extra output
+separately.
+
+\subsection{Lower bounds for binary exponents}
+A short list of input terms can encode a very high degree. Let $\ell$
+be the sum of the table length in \eqref{eq:encoding} and the length
+of the binary header.
+Even when the irreducibles are given by circuits, an explicit list
+needs at least one bit for each distinct factor.
+
+\begin{proposition}\label{prop:length}
+Over a fixed $\F_p$ the worst-case bit cost of complete factorization
+is at most $2^{O_p(\ell)}$. A family of two-term univariate inputs
+requires $2^{\Omega_p(\ell)}$ output bits.
+\end{proposition}
+\begin{proof}
+For $d\Ge1$ the exponent table takes at least $sn\log(d+1)$ bits.
+The logarithm of the bound in Theorem~\ref{thm:prime} is
+$O_p(\log(2s)\log(d+1)+\log(2n))=O_p(\ell)$. Constants are immediate.
+
+For $m\Ge1$ the polynomial $Y^{p^m}-Y$ has length $\Theta_p(m)$
+and derivative $-1$. Its $p^m$ distinct roots form the field with
+$p^m$ elements as in Lemma~\ref{lem:field}. Each root has degree
+at most $m$ over $\F_p$. There are therefore at least $p^m/m$
+distinct irreducibles, proving the lower bound.
+\end{proof}
+
+\begin{proposition}\label{prop:length-rational}
+For infinitely many $d$, a two-term rational polynomial of degree
+$d$ and bit length $\ell=\Theta(\log d)$ has at least
+$\exp(\Omega(\log d/\log\log d))$ distinct irreducible factors.
+Consequently no algorithm can list the irreducibles as circuits in
+worst-case quasipolynomial time in $\ell$ over $\Q$.
+\end{proposition}
+\begin{proof}
+Let $d$ be the product of the first $r$ primes. The cyclotomic
+factorization $X^d-1=\prod_{b\mid d}\Phi_b(X)$ gives $2^r$ pairwise
+coprime nonconstant factors over $\Q$, one for each divisor of $d$.
+To bound $d$, let $\pi(x)$ count the primes up to $x$. For $t\Ge1$,
+\begin{equation*}
+       \frac{4^t}{2t+1}\Le\binom{2t}{t}\Le(2t)^{\pi(2t)}.
+\end{equation*}
+The left inequality follows by averaging the binomial coefficients.
+For the right inequality, each prime power $v^j\Le2t$ contributes
+$\lfloor2t/v^j\rfloor-2\lfloor t/v^j\rfloor\Le1$ to the exponent
+of $v$ in $\binom{2t}{t}$. Thus the full power of $v$ dividing
+the binomial coefficient is at most $2t$. Taking $t=r^2$ gives $\pi(2r^2)\Ge r$
+for all sufficiently large $r$. Hence $r!\Le d\Le(2r^2)^r$ and
+$\log d=\Theta(r\log r)$. The resulting lower bound exceeds
+$\exp((\log\ell)^C)$ for every fixed $C$.
+\end{proof}
+
+\subsection{Dependence on the individual degree}
+The output of Theorems~\ref{thm:rational} and~\ref{thm:prime}
+has bit length polynomial in $\ell$ and $d$. For $d=0$ only the
+input scalar is needed. For $d\Ge1$, the input length bounds $n,s$
+and, over $\Q$, $H$. There are at most $n$ variable factors and,
+by Lemma~\ref{lem:count}, at most $d\log s$ other factors. Each
+multiplicity is at most $d$. Both theorems bound the circuit sizes.
+Theorem~\ref{thm:rational} also bounds the bit lengths of rational
+constants, while each prime field constant takes $\lceil\log p\rceil$ bits.
+
+For expanded factors and lists of all divisors, the exponent of
+$\ell$ must grow with $d$. The next three lower bounds hold for
+every function $g\colon\mathbb Z_{\Ge0}\to\mathbb R_{>0}$ and
+every constant $C>0$.
+
+\begin{proposition}\label{prop:expanded}
+For every field, $d\Ge2$ and $s=2^{m+1}$ with $m\Ge1$, there is
+an $s$-term polynomial of individual degree $d$ with coefficients
+in $\{1,-1\}$, no variable factor and an irreducible factor with
+$(s/2)^{\log d}+1$ terms. Consequently, over $\Q$ and over each
+fixed $\F_p$, no algorithm can write all irreducible factors as
+term tables in $g(d)\ell^C$ bit operations.
+\end{proposition}
+\begin{proof}
+Following \citet{GK85}, consider
+\begin{equation*}
+   f=Y\prod_{i=1}^m(X_i-1)+\prod_{i=1}^m(X_i^d-1).
+\end{equation*}
+Here $s=2^{m+1}$ and no variable divides $f$. The quotient by
+$\prod_{i=1}^m(X_i-1)$ is
+\begin{equation*}
+   h=Y+\prod_{i=1}^m(1+X_i+\cdots+X_i^{d-1}).
+\end{equation*}
+Since $h$ is monic and linear in $Y$, it is irreducible over every
+field. Its expansion has $d^m+1=(s/2)^{\log d}+1$ terms.
+Fix $d$ with $\log d>C$. As $m$ grows the input length is
+$O_d(m2^m)$, and $d^m$ exceeds $g(d)\ell^C$ for all sufficiently
+large $m$.
+\end{proof}
+
+Over a fixed prime field the same obstruction applies even if the
+algorithm may choose any nonconstant proper divisor.
+
+\begin{proposition}\label{prop:one-divisor}
+Fix a prime $p$. For $m\Ge2$ and $k\Ge0$, let $L=X_1+\cdots+X_m$,
+$d=p^{2k+1}+1$ and $f=Y^{p+1}-L^d$. Then $f$ has individual degree
+$d$ and $m^2+1$ terms. Over every extension of $\F_p$, the minimum number of terms in a
+nonconstant proper divisor of $f$ is
+\begin{equation*}
+                      1+m\binom{m+p-2}{p-1}^{k}.
+\end{equation*}
+Thus even one such divisor cannot in general be output in expanded
+form in $g(d)\ell^C$ bit operations.
+\end{proposition}
+\begin{proof}
+The $m^2$ monomials in $L^d=L\sum_i X_i^{p^{2k+1}}$ are distinct.
+Put $e=d/(p+1)=1+(p-1)\sum_{j=0}^{k-1}p^{2j+1}$. Over an algebraic
+closure the distinct irreducible factors are $Y-\zeta L^e$ for
+$\zeta^{p+1}=1$. A nonconstant proper divisor is therefore a scalar
+multiple of a product of $r$ such factors, $1\Le r\Le p$. Its constant
+term in $Y$ is a nonzero multiple of $L^{re}$.
+
+Write $B(b)=\binom{m+b-1}{b}$. If $a$ has base-$p$ digits $a_i$,
+then $L^a$ has $\prod_i B(a_i)$ terms. Indeed each $L^{a_i}$ has
+all its multinomial coefficients nonzero modulo $p$, and the monomials
+of $\prod_i (L^{a_i})^{p^i}$ determine their choices digit by digit.
+For $1\Le r<p$, write $r(p-1)=(p-r)+p(r-1)$. The digit $r$ at
+position zero and the pairs $p-r,r-1$ at positions $2j+1,2j+2$
+do not overlap in $re$. Thus $L^{re}$ has
+\begin{equation*}
+        B(r)\bigl(B(p-r)B(r-1)\bigr)^k\Ge m B(p-1)^k
+\end{equation*}
+terms, since $B(r)\Ge B(1)=m$ and every monomial of degree $a+b$ is a product
+of monomials of degrees $a$ and $b$. For $r=p$, Frobenius preserves the
+term count of $L^e$. Including the leading term in $Y$ proves the
+lower bound, attained by $Y-L^e$ over $\F_p$. Finally
+$B(p-1)\Ge m$ and $\ell=O_{p,k}(m^3)$. Fixing $k+1>3C$ and letting
+$m$ tend to infinity proves the last assertion.
+\end{proof}
+
+For divisor enumeration, the number of multiplicity vectors alone
+can force a large output. In the bound $\tau(F)\Le s^d$ of
+Lemma~\ref{lem:count}, the exponent $d$ cannot be replaced by
+$o(d/\log(d+1))$.
+
+\begin{proposition}\label{prop:divisor-lower}
+Over $\Q$ and over each fixed $\F_p$, arbitrarily large individual
+degrees $d$ admit families with at least $s^{\Omega(d/\log d)}$
+divisors of $f/M(f)$ up to scalars. Even with circuits as output,
+listing all such divisors cannot be done in $g(d)\ell^C$ bit operations.
+\end{proposition}
+\begin{proof}
+Over $\Q$ take $f=\prod_{i=1}^m\prod_{j=1}^d(X_i-j)$. The univariate
+coefficients are nonzero since their absolute values are positive
+elementary symmetric sums. Thus $s=(d+1)^m$, and the $dm$ distinct
+linear factors give $2^{dm}=s^{d/\log(d+1)}$ divisors up to scalars.
+
+Over $\F_p$ take $d=p^t-1$ and $f=\prod_{i=1}^m(X_i^d-1)$, so
+$s=2^m$. By the root calculation in Proposition~\ref{prop:length},
+the $d$ roots of each univariate factor are simple and belong to the
+field with $p^t$ elements. Each irreducible has degree at most $t$.
+The disjoint variable sets give at least $md/t$ distinct irreducibles
+and at least $2^{md/t}=s^{d/t}$ divisors up to scalars.
+
+Both examples have nonzero constant term. For fixed $d$ the rational
+coefficient lengths in the first family are $O_d(m)$, since each
+coefficient is a product of $m$ members of a fixed finite set.
+In both cases $\ell=O_d(ms)$. Fix $d$ so that the exponent of $s$
+in the lower bound exceeds $C$. Since $s$ grows exponentially in $m$,
+the divisor count exceeds $g(d)\ell^C$ for all sufficiently large $m$.
+\end{proof}
+
+Over $\Q$ a modification of the construction of
+\citet[Theorem~3.1]{BHS26} gives a stronger lower bound than
+Proposition~\ref{prop:expanded}. If $A=Vh$ and both $A$ and $V$
+are sparse, then $A+YV$ is sparse and has the irreducible factor
+$Y+h$ for a new variable $Y$.
+
+\begin{proposition}\label{prop:rational-expansion}
+For infinitely many $d$, there are $s$-term inputs of
+Theorem~\ref{thm:rational} with $n=O(d)$ and $H=O(d\log d)$
+for which a single irreducible factor has at least
+$s^{\Omega(d^{1/3}/\log d)}$ terms. No algorithm can expand all
+irreducible factors over $\Q$ in $s^{O(\log d)}\poly(n,d,H)$ bit operations.
+\end{proposition}
+\begin{proof}
+Let $r\Ge3$, $u=r^3$ and $d=u+r-1$. For $1\Le i\Le r$ put
+$L_i=\sum_{j=1}^{r^2}X_{ij}$. Write $L=(L_1,\ldots,L_r)$ and
+let $h_u$ be the complete homogeneous symmetric polynomial of
+degree $u$ in $r$ variables. Set
+\begin{equation*}
+ V=\det(L_i^{r-j})_{i,j=1}^r,\qquad
+ A=\det(L_i^{\lambda_j})_{i,j=1}^r,\qquad
+ \lambda=(d,r-2,\ldots,0).
+\end{equation*}
+The alternant identity \citep[Lemma~3.3]{BHS26} gives $A=Vh_u(L)$.
+For a new variable $Y$ take
+\begin{equation*}
+                   f=A+YV=V\bigl(Y+h_u(L)\bigr).
+\end{equation*}
+The second factor is monic and linear in $Y$, hence irreducible.
+Every monomial of degree $u$ in the $u$ variables $X_{ij}$ occurs
+in $h_u(L)$ with a positive integer coefficient, since its block
+degrees specify a monomial of $h_u$. Thus this factor has
+$1+\binom{2u-1}{u}\Ge2^{u-1}$ terms.
+
+In each determinant, distinct permutations give different block
+degrees and hence disjoint supports. In particular, the identity permutation
+in $A$ contributes a term divisible by $X_{11}^d$. No exponent exceeds
+$d$, and the $Y$-degrees distinguish the two summands of $f$.
+Put $b=r(r-1)/2$. In each permutation product the largest power
+contributes at most $(d+1)^{r^2}$ terms. The other powers have total
+degree at most $b$, so their product has at most $(r^2)^b$ terms.
+Hence $s\Le2r!(d+1)^{r^2}(r^2)^b$ and $\log s=O(r^2\log r)$.
+The sum of absolute coefficients is at most $2r!(r^2)^{u+b}$,
+giving $H=O(d\log d)$.
+
+Thus $u/\log s=\Omega(d^{1/3}/\log(d+1))$. Since $n=u+1$, the bound
+$s^{O(\log(d+1))}\poly(n,d,H)$ is at most $2^{O(r^2\log^2 r)}=2^{o(u)}$,
+whereas the factor has at least $2^{u-1}$ terms.
+\end{proof}
