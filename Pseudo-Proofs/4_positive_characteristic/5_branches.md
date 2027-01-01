@@ -22,8 +22,8 @@ The numerators that identify the factors can have as many as $m s^L$ terms. We u
 **Lemma (Assigning the univariate factors).**
 Let $\alpha$ be a separating center. For a group found by [matching](3_separation.md#4_positive_characteristic/3_separation::prop::matching) on axis $i$, its labels are exactly the monic irreducible factors $u$ of $F_i$ for which
 $$
-                   \operatorname{ord}_u (N_{i,h}|_i)
-                                     <\operatorname{ord}_u F_i .
+                   \mathrm{ord}_u (N_{i,h}|_i)
+                                     <\mathrm{ord}_u F_i .
 $$
 Here $|_i$ specializes the other variables at $\alpha$, and the order of zero is infinite.
 
@@ -74,7 +74,7 @@ For a label $(i,u)$ assigned to $h$, the power $q=q_{i,h}$ and multiplicity $e=e
 **Proposition (Factorization over the finite field used for interpolation).**
 Let $k$ have the representation of [digits](1_poles.md#4_positive_characteristic/1_poles::def::digits) and the points of [points](../1_preliminaries/3_lifting.md#1_preliminaries/3_lifting::def::points). The complete factorization of $F$ over $k$, in the normalization $h/h(\alpha)$, can be computed deterministically with at most $N$ univariate factorizations of degrees at most $d$ over $k$ and
 $$
-                   \operatorname{poly}(n,d,a,\log p,s^L)
+                   \mathrm{poly}(n,d,a,\log p,s^L)
 $$
 additional bit operations. The factor circuits over $k$ have constant depth, size and formal degree polynomial in $n,s,d$.
 

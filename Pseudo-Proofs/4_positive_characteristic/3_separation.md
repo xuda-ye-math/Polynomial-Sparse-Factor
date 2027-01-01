@@ -37,7 +37,7 @@ holds exactly when $c_h(N_0)=0$ for every $h\in I_q$ with $M_h=M$ and $c_h(A)\ne
 
 By [coordinates](2_residues.md#4_positive_characteristic/2_residues::prop::coordinates), the poles of $N_0/F$ are the geometric roots of the $h$ with $c_h(N_0)\ne0$, each of order $q$. For any $P\in K_U[Y]$, the divisibility $F\mid N_0P^q$ therefore holds exactly when $P$ vanishes at all these roots.
 
-At such a root $\beta$ we have $M_h\ge M$ and $\operatorname{ord}_\beta A\ge M_h-q$. If $M_h>M$, both derivatives vanish at $\beta$. If $M_h=M$, multiply the expansion of $A/F$ by $F$ and take the coefficient of $(Y-\beta)^{M-q}$. This gives
+At such a root $\beta$ we have $M_h\ge M$ and $\mathrm{ord}_\beta A\ge M_h-q$. If $M_h>M$, both derivatives vanish at $\beta$. If $M_h=M$, multiply the expansion of $A/F$ by $F$ and take the coefficient of $(Y-\beta)^{M-q}$. This gives
 $$
      (D_Y^{[M-q]}A)(\beta)=c_h(A)(D_Y^{[M]}F)(\beta),
             \qquad (D_Y^{[M]}F)(\beta)\ne 0 .
@@ -49,7 +49,7 @@ Thus the test retains precisely the coordinates of weight $M$ with $c_h(A)=b$, t
 <a id="4_positive_characteristic/3_separation::prop::units"></a>`prop::units` << [def::filtration](#4_positive_characteristic/3_separation::def::filtration), [4_positive_characteristic/2_residues::def::space](2_residues.md#4_positive_characteristic/2_residues::def::space), [4_positive_characteristic/1_poles::def::digits](1_poles.md#4_positive_characteristic/1_poles::def::digits), [1_preliminaries/2_fibers::def::weights](../1_preliminaries/2_fibers.md#1_preliminaries/2_fibers::def::weights)
 
 **Proposition (Computing the unit numerators).**
-For all powers $q\le m$ of $p$, the unit numerators $A_{q,h}$ of [coordinates](2_residues.md#4_positive_characteristic/2_residues::prop::coordinates) and their weights $M_h$ can be computed deterministically in $\operatorname{poly}(n,d,a,\log p,s^L)$ bit operations. No representation of $h$ is required.
+For all powers $q\le m$ of $p$, the unit numerators $A_{q,h}$ of [coordinates](2_residues.md#4_positive_characteristic/2_residues::prop::coordinates) and their weights $M_h$ can be computed deterministically in $\mathrm{poly}(n,d,a,\log p,s^L)$ bit operations. No representation of $h$ is required.
 
 **Proof.**
 
@@ -68,7 +68,7 @@ Every test is linear in $N_0$. The tested polynomials have individual degrees at
 <a id="4_positive_characteristic/3_separation::prop::matching"></a>`prop::matching` << [4_positive_characteristic/2_residues::def::space](2_residues.md#4_positive_characteristic/2_residues::def::space), [1_preliminaries/2_fibers::def::derivatives](../1_preliminaries/2_fibers.md#1_preliminaries/2_fibers::def::derivatives), [1_preliminaries/2_fibers::def::weights](../1_preliminaries/2_fibers.md#1_preliminaries/2_fibers::def::weights), [4_positive_characteristic/1_poles::def::digits](1_poles.md#4_positive_characteristic/1_poles::def::digits)
 
 **Proposition (Matching the same irreducible factor).**
-The computed unit numerators on all axes can be grouped by their underlying irreducible factors over $k$ in $\operatorname{poly}(n,d,a,\log p,s^L)$ bit operations. For each factor $h$ the grouping gives $e_h$, its axes of positive degree, and on each such axis $i$ the power $q_{i,h}$ of [weights](../1_preliminaries/2_fibers.md#1_preliminaries/2_fibers::def::weights) and the polynomial
+The computed unit numerators on all axes can be grouped by their underlying irreducible factors over $k$ in $\mathrm{poly}(n,d,a,\log p,s^L)$ bit operations. For each factor $h$ the grouping gives $e_h$, its axes of positive degree, and on each such axis $i$ the power $q_{i,h}$ of [weights](../1_preliminaries/2_fibers.md#1_preliminaries/2_fibers::def::weights) and the polynomial
 $$
                      N_{i,h}=\frac{F}{h}D_i^{[q_{i,h}]}h .
 $$

@@ -8,12 +8,12 @@ Write $d=\max_i\deg_{X_i} f$ for the individual degree. The two bit bounds are a
 
 | Result | Field | Bit operations |
 | :--- | :--- | :--- |
-| [Theorem 1](3_rationals/2_factorization.md#3_rationals/2_factorization::thm::rational) | $\mathbb Q$ | $s^{O(d)}\operatorname{poly}(n,d,H)$ |
-| [Theorem 2](5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::thm::prime) | $\mathbb F_p$, $p$ fixed | $s^{O_p(\log d)}\operatorname{poly}(n,d)$ |
+| [Theorem 1](3_rationals/2_factorization.md#3_rationals/2_factorization::thm::rational) | $\mathbb Q$ | $s^{O(d)}\mathrm{poly}(n,d,H)$ |
+| [Theorem 2](5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::thm::prime) | $\mathbb F_p$, $p$ fixed | $s^{O_p(\log d)}\mathrm{poly}(n,d)$ |
 
-For each fixed $p$, the exponent of $s$ in Theorem 2 matches, up to a constant factor, the [lower bound for expanded output](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::expanded) over $\mathbb F_p$. This lower bound concerns term tables. The algorithm returns circuits. We write $\log d$ in asymptotic running time statements and use $\log(d+1)$ in the proofs, including for $d=0,1$.
+We write $\log d$ in asymptotic running time statements and use $\log(d+1)$ in the proofs, including for $d=0,1$.
 
-Here $H$ is the maximum bit length of a numerator or denominator of a rational coefficient in lowest terms. Over the rationals, if each variable has at most $t$ distinct exponents, the [refined bound](3_rationals/2_factorization.md#3_rationals/2_factorization::cor::exponents) is $(2+sd)^{O(t)}\operatorname{poly}(n,H)$. Over a fixed prime field the running time is quasipolynomial in $n,s,d$ even when $d$ grows. The [uniform bound](5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::cor::uniform) treats $p$ as part of the input and isolates the cost of at most $n$ univariate factorizations over the prime field.
+Here $H$ is the maximum bit length of a numerator or denominator of a rational coefficient in lowest terms. Over the rationals, if each variable has at most $t$ distinct exponents, the [refined bound](3_rationals/2_factorization.md#3_rationals/2_factorization::cor::exponents) is $(2+sd)^{O(t)}\mathrm{poly}(n,H)$. Over a fixed prime field the running time is quasipolynomial in $n,s,d$ even when $d$ grows. The [uniform bound](5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::cor::uniform) treats $p$ as part of the input and isolates the cost of at most $n$ univariate factorizations over the prime field.
 
 ## Output Representation and Degree Dependence
 
@@ -23,15 +23,19 @@ The [sparse input](1_preliminaries/1_model.md#1_preliminaries/1_model::def::inpu
 
 The [earlier bounds](1_preliminaries/1_model.md#1_preliminaries/1_model::rem::scope) distinguish finding sparse divisors, covering all divisors by a list of candidate circuits, and computing a complete factorization. Here each returned entry is an irreducible factor with its exact multiplicity.
 
-After factorization and removal of the largest monomial divisor, the [enumeration algorithm](6_divisors/1_enumeration.md#6_divisors/1_enumeration::cor::enumeration) lists each divisor once up to scalars. The additional cost per entry is polynomial in the input length and the numerical degree $d$. There are at most $s^d$ entries, with [equality](6_divisors/1_enumeration.md#6_divisors/1_enumeration::rem::sharp) possible over $\mathbb F_p$ for $d=p-1$. Over $\mathbb Q$ and over each fixed prime field, [examples at arbitrarily large degrees](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::list) require at least $s^{\Omega(d/\log d)}$ entries.
+After factorization and removal of the largest monomial divisor, the [enumeration algorithm](6_divisors/1_enumeration.md#6_divisors/1_enumeration::cor::enumeration) lists each divisor once up to scalars. The additional cost per entry is $\mathrm{poly}(n,s,d,H)$ over $\mathbb Q$ and $\mathrm{poly}(n,s,d,\log p)$ over $\mathbb F_p$. There are at most $s^d$ entries, with [equality](6_divisors/1_enumeration.md#6_divisors/1_enumeration::rem::sharp) possible over $\mathbb F_p$ for $d=p-1$. Over $\mathbb Q$ and over each fixed prime field, [examples at arbitrarily large degrees](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::list) require at least $s^{\Omega(d/\log d)}$ entries.
 
 The two proofs recover the same information from the coordinate lines. Over the rationals, small coordinate sections and linear equations determine which local roots belong together. In positive characteristic, powers of Frobenius bound the supports needed to identify the individual factors by their poles. Once the groups are known, [one circuit construction](1_preliminaries/4_circuits.md#1_preliminaries/4_circuits::prop::reconstruction) recovers the factors without expanding them.
 
-## Expanded Factors and Fixed-Parameter Tractability
+## Expanded Factors
 
-Over $\mathbb Q$, [one irreducible factor](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::alternant) can have $s^{\Omega(d^{1/3}/\log d)}$ terms even when $n=O(d)$ and $H=O(d\log d)$. This rules out $s^{O(\log d)}\operatorname{poly}(n,d,H)$ bit operations for writing the full factorization in expanded form.
+**[Corollary 1](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::cor::expanded).** For $n\ge 2$, deterministic sparse interpolation in [Appendix A](../Paper/main.pdf#page=34) recovers all nonzero terms of each irreducible factor, together with the multiplicities and scalar. The total bit cost is $s^{O(d^2\log n)}\mathrm{poly}(n,d,H)$ over $\mathbb Q$ and $s^{O(d^2\log n)}\mathrm{poly}(n,d)$ over each fixed $\mathbb F_p$. Counting field operations and excluding univariate factorization, the exponent of $s$ has the same order as in [Chuyoon and Shpilka, Theorem 1.12](references.md#references::ref::CS).
 
-For circuit output, we [conjecture](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::conj::fpt) that complete deterministic factorization over $K=\mathbb Q$ or any fixed prime field $K$ takes $g_K(d)\ell^C$ bit operations for some computable $g_K$ and absolute constant $C$, where $\ell$ is the sparse input bit length. This remains open even over $\mathbb F_2$.
+Over both $\mathbb Q$ and every fixed prime field, [a single factor](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::expanded) can have $(s/2)^{\log_2 d}+1$ terms when $s=2^{m+1}$, $m\ge 1$ and $d\ge 2$. This is a lower bound for writing the terms of the factors.
+
+Over $\mathbb Q$, [one irreducible factor](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::alternant) can have $s^{\Omega(d^{1/3}/\log d)}$ terms even when $n=O(d)$ and $H=O(d\log d)$. This rules out $s^{O(\log d)}\mathrm{poly}(n,d,H)$ bit operations for writing the full factorization in expanded form.
+
+**[Conjecture](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::conj::fpt).** There exist a computable function $g$, an absolute constant $C$ and a deterministic algorithm with the following property. Over any field $K$, given a nonzero $f\in K[X_1,\ldots,X_n]$ by its $s$ nonzero terms, let $d=\max_i\deg_{X_i} f$. The algorithm returns one division-free arithmetic circuit over $K$ for each irreducible factor of $f$ up to association, its multiplicity and the corresponding scalar. It uses at most $g(d)(ns)^C$ field operations, counting each call to a univariate factorization oracle over $K$ at the degree of its input.
 
 ## Reading Order
 
@@ -40,7 +44,7 @@ The [paper](../Paper/main.pdf) presents both algorithms in six sections. The [of
 1. Read 1·1–1·4 for both results.
 2. For **Theorem 1**, continue with 2·1–2·4 and 3·1–3·2.
 3. For **Theorem 2**, proceed directly from Chapter 1 to 4·1–4·5 and 5·1–5·3. Only the corollary for a variable prime also uses Chapter 2.
-4. Read 6·1 for enumeration and 6·2 for [output lower bounds](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::def::parameter) and their implications for fixed-parameter tractability. The references give the precise source locations.
+4. Read 6·1 for enumeration and 6·2 for [output lower bounds](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::def::parameter), [expanded factorization](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::cor::expanded) and the [FPT conjecture](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::conj::fpt). The references give the precise source locations.
 
 ## File Overview
 
@@ -65,7 +69,7 @@ The [paper](../Paper/main.pdf) presents both algorithms in six sections. The [of
 | 5·2 | [Descent](5_prime_fields/2_descent.md) | Recover the prime field factors and remove auxiliary constants. | [`lem::orbits`](5_prime_fields/2_descent.md#5_prime_fields/2_descent::lem::orbits), [`lem::constants`](5_prime_fields/2_descent.md#5_prime_fields/2_descent::lem::constants) |
 | 5·3 | [Prime fields](5_prime_fields/3_factorization.md) | Prove Theorem 2 and the bounds for a variable prime and binary exponents. | [`thm::prime`](5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::thm::prime), [`cor::uniform`](5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::cor::uniform), [`prop::length`](5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::prop::length) |
 | 6·1 | [Divisors](6_divisors/1_enumeration.md) | Count and list all divisors up to scalars after removing the variable factors. | [`lem::count`](6_divisors/1_enumeration.md#6_divisors/1_enumeration::lem::count), [`cor::enumeration`](6_divisors/1_enumeration.md#6_divisors/1_enumeration::cor::enumeration) |
-| 6·2 | [Output size](6_divisors/2_output_bounds.md) | Prove output lower bounds and state the conjecture for circuit output. | [`prop::rational`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::rational), [`prop::expanded`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::expanded), [`prop::one`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::one), [`prop::list`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::list), [`prop::alternant`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::alternant), [`rem::circuits`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::rem::circuits), [`conj::fpt`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::conj::fpt) |
+| 6·2 | [Output size](6_divisors/2_output_bounds.md) | Distinguish term counts, divisor counts and circuit size. | [`prop::rational`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::rational), [`prop::expanded`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::expanded), [`prop::one`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::one), [`prop::list`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::list), [`prop::alternant`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::prop::alternant), [`rem::circuits`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::rem::circuits), [`cor::expanded`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::cor::expanded), [`conj::fpt`](6_divisors/2_output_bounds.md#6_divisors/2_output_bounds::conj::fpt) |
 | R | [References](references.md) | Locate the univariate algorithm and the sparse factorization and alternant results. | [`ref::LLL`](references.md#references::ref::LLL), [`ref::BSV`](references.md#references::ref::BSV), [`ref::BHS`](references.md#references::ref::BHS), [`ref::CS`](references.md#references::ref::CS), [`ref::BKRS`](references.md#references::ref::BKRS) |
 
 ## Dependency Graph

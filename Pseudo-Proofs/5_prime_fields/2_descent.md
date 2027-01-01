@@ -38,7 +38,7 @@ One can compute $V_r=r/r(\alpha)$ and its multiplicity for every irreducible fac
 <a id="5_prime_fields/2_descent::lem::constants"></a>`lem::constants` << [1_preliminaries/1_model::def::output](../1_preliminaries/1_model.md#1_preliminaries/1_model::def::output)
 
 **Lemma (Coordinate circuits and descent).**
-Let $k/\mathbb F_p$ have degree $a$ with a given power basis. From a division-free circuit over $k$ of constant depth and size $S$ for $V\in k[X]$ one can compute all its coordinate polynomials by division-free circuits over $\mathbb F_p$ of size polynomial in $a,S$ and depth $O(\log(2+S))$ with unbounded fan-in sums. Their construction uses $\operatorname{poly}(a,S,\log p)$ bit operations. If the original formal degree is $\Delta$, the new formal degree is at most $2\Delta$.
+Let $k/\mathbb F_p$ have degree $a$ with a given power basis. From a division-free circuit over $k$ of constant depth and size $S$ for $V\in k[X]$ one can compute all its coordinate polynomials by division-free circuits over $\mathbb F_p$ of size polynomial in $a,S$ and depth $O(\log(2+S))$ with unbounded fan-in sums. Their construction uses $\mathrm{poly}(a,S,\log p)$ bit operations. If the original formal degree is $\Delta$, the new formal degree is at most $2\Delta$.
 
 When $V=r/r(\alpha)$ for $r\in\mathbb F_p[X]$ and $r(\alpha)\ne0$, evaluation at the given $\alpha$ selects a coordinate which is an associate of $r$ over $\mathbb F_p$.
 

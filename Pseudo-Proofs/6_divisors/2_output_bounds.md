@@ -2,6 +2,8 @@
 namespace: 6_divisors/2_output_bounds
 imports:
   - ../1_preliminaries/1_model.md
+  - ../1_preliminaries/4_circuits.md
+  - ../2_sections/4_components.md
   - ../3_rationals/1_heights.md
   - ../3_rationals/2_factorization.md
   - ../5_prime_fields/3_factorization.md
@@ -135,7 +137,7 @@ For infinitely many $d$ there is an $s$-term input over $\mathbb Q$ of individua
 $$
                         s^{\Omega(d^{1/3}/\log d)}
 $$
-terms. No algorithm can write all the irreducible factors as term tables in $s^{O(\log d)}\operatorname{poly}(n,d,H)$ bit operations.
+terms. No algorithm can write all the irreducible factors as term tables in $s^{O(\log d)}\mathrm{poly}(n,d,H)$ bit operations.
 
 **Proof.**
 
@@ -155,7 +157,7 @@ Within each determinant the degrees in the blocks distinguish the permutations, 
 $$
                  s\le2r!(d+1)^{r^2}(r^2)^b,\qquad \log s=O(r^2\log r).
 $$
-The sum of the absolute coefficients is at most $2r!(r^2)^{u+b}$. Hence $H=O(d\log d)$ and $n=u+1$. Now $u/\log s=\Omega(d^{1/3}/\log(d+1))$. The logarithm of any proposed time bound $s^{O(\log(d+1))}\operatorname{poly}(n,d,H)$ is $O(r^2\log^2 r)=o(u)$, while writing the factor takes $2^{\Omega(u)}$ bits. $\blacksquare$
+The sum of the absolute coefficients is at most $2r!(r^2)^{u+b}$. Hence $H=O(d\log d)$ and $n=u+1$. Now $u/\log s=\Omega(d^{1/3}/\log(d+1))$. The logarithm of any proposed time bound $s^{O(\log(d+1))}\mathrm{poly}(n,d,H)$ is $O(r^2\log^2 r)=o(u)$, while writing the factor takes $2^{\Omega(u)}$ bits. $\blacksquare$
 
 ---
 
@@ -166,15 +168,50 @@ For an explicit list of the irreducibles as circuits, [length](../5_prime_fields
 
 The circuits in [rational](../3_rationals/2_factorization.md#3_rationals/2_factorization::thm::rational) and [prime](../5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::thm::prime) have polynomial size in $n,s,d$. The rational scalar and constants have polynomial bit lengths by [heights](../3_rationals/1_heights.md#3_rationals/1_heights::prop::heights). Each prime field element uses $\lceil\log_2 p\rceil$ bits.
 
-For $d\ge 1$ the input length bounds $n,s$ and, where applicable, $H$. There are at most $n$ variable factors, and every multiplicity is at most $d$. A constant input needs only its scalar. Thus the full circuit output has length $\operatorname{poly}(\ell,d)$.
+For $d\ge 1$ the input length bounds $n,s$ and, where applicable, $H$. There are at most $n$ variable factors, and every multiplicity is at most $d$. A constant input needs only its scalar. Thus the full circuit output has length $\mathrm{poly}(\ell,d)$.
 
-For fixed $p$, the exponent of $s$ in [prime](../5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::thm::prime) matches the $\Omega(\log d)$ lower bound in [expanded](#6_divisors/2_output_bounds::prop::expanded) up to a constant factor. That lower bound concerns term tables. Over $\mathbb Q$, [alternant](#6_divisors/2_output_bounds::prop::alternant) rules out $s^{O(\log d)}\operatorname{poly}(n,d,H)$ time for expanded output. Neither argument excludes fixed-parameter time for circuit output.
+The lower bounds in [expanded](#6_divisors/2_output_bounds::prop::expanded) and [alternant](#6_divisors/2_output_bounds::prop::alternant) concern term tables. They give no lower bound for computing the circuits.
 
 ---
 
-<a id="6_divisors/2_output_bounds::conj::fpt"></a>`conj::fpt` << [def::parameter](#6_divisors/2_output_bounds::def::parameter), [1_preliminaries/1_model::def::input](../1_preliminaries/1_model.md#1_preliminaries/1_model::def::input), [1_preliminaries/1_model::def::output](../1_preliminaries/1_model.md#1_preliminaries/1_model::def::output)
+<a id="6_divisors/2_output_bounds::cor::expanded"></a>`cor::expanded` << [def::parameter](#6_divisors/2_output_bounds::def::parameter), [1_preliminaries/1_model::def::input](../1_preliminaries/1_model.md#1_preliminaries/1_model::def::input), [1_preliminaries/1_model::def::output](../1_preliminaries/1_model.md#1_preliminaries/1_model::def::output)
 
-**Conjecture (Fixed-parameter tractability with circuit output).**
-Let $K$ be $\mathbb Q$ or a fixed prime field. There is a deterministic algorithm that, given a nonzero sparse polynomial over $K$ of individual degree $d$ and input bit length $\ell$, computes its complete irreducible factorization in $g_K(d)\ell^C$ bit operations for some computable function $g_K$ and absolute constant $C$. It returns one division-free arithmetic circuit over $K$ for each irreducible factor up to association, all multiplicities and the corresponding scalar.
+**Corollary (Complete factorization in expanded form).**
+For $n\ge 2$, a deterministic algorithm returns all nonzero terms of one representative of each irreducible factor of $f$ up to association, together with the multiplicities and the corresponding scalar. It uses
+$$
+  s^{O(d^2\log n)}\mathrm{poly}(n,d,H)
+$$
+bit operations over $\mathbb Q$ and
+$$
+  s^{O(d^2\log n)}\mathrm{poly}(n,d)
+$$
+bit operations over each fixed $\mathbb F_p$. Counting field operations and excluding univariate factorization, the exponent of $s$ has the same order as in [CS](../references.md#references::ref::CS) for expanded output.
 
-The conjecture remains open even over $\mathbb F_2$.
+**Proof.**
+
+1. **Circuit construction.**
+   A single term factors immediately. Otherwise $s\ge 2$ and $d\ge 1$. Use [rational](../3_rationals/2_factorization.md#3_rationals/2_factorization::thm::rational) over $\mathbb Q$ and [uniform](../5_prime_fields/3_factorization.md#5_prime_fields/3_factorization::cor::uniform) over $\mathbb F_p$. The bit costs are $s^{O(d)}\mathrm{poly}(n,d,H)$ and $s^{O(d)}\mathrm{poly}(n,d,p)$, respectively.
+
+   Excluding univariate factorization, the cost is $s^{O(d)}\mathrm{poly}(n,d)$ field operations. Indeed, over $\mathbb Q$ or when $p\ge W=(2+n+d)^8$, the field contains the points required by [sections](../2_sections/4_components.md#2_sections/4_components::prop::sections) and [reconstruction](../1_preliminaries/4_circuits.md#1_preliminaries/4_circuits::prop::reconstruction). For $p<W$ the full bit bound already suffices.
+
+2. **Separating the terms.**
+   By the factor sparsity bound of [BSV](../references.md#references::ref::BSV), each factor $g=\sum_a c_aX^a$ has at most $T=s^{C d^2\lceil\log_2 n\rceil}$ terms for some absolute positive integer $C$. Since $0\le a_i\le d$, the integers
+   $$
+       e(a)=\sum_{i=1}^n a_i(d+1)^{i-1} < (d+1)^n
+   $$
+   are distinct. Each nonzero difference has at most $n\lceil\log_2(d+1)\rceil$ distinct prime divisors. Hence some prime among the first $1+\binom{T}{2}n\lceil\log_2(d+1)\rceil$ separates all these integers modulo that prime.
+
+3. **Recovering the coefficients and exponents.**
+   For each such prime $r$, evaluate the circuit with $X_i=Z^{(d+1)^{i-1}}$ modulo $Z^r-1$, reducing exponents modulo $r$. Choose an image with the most nonzero terms. A collision strictly decreases the number of occupied residues, so the chosen prime separates the support. Each coefficient is now $c_a$ at a distinct residue. For each $i$, multiply the image of $X_i$ by an indeterminate $U$ and repeat the evaluation. The coefficient at the same residue becomes $c_aU^{a_i}$, which reveals $a_i$ in every characteristic.
+
+4. **Cost.**
+   The primes can be enumerated in $\mathrm{poly}(T,n,d)$ time. At each gate the degree in $Z$ is below $r$ and the degree in $U$ is at most the formal degree. The circuits have polynomially many wires and polynomial formal degree in $n,s,d$. All evaluations for the at most $nd$ factors therefore take $\mathrm{poly}(T,n,s,d)$ field operations.
+
+   Over $\mathbb Q$ the proof of [heights](../3_rationals/1_heights.md#3_rationals/1_heights::prop::heights) applies with absolute value replaced by the sum of the absolute values of the coefficients. This norm is subadditive and submultiplicative, and reduction modulo $Z^r-1$ cannot increase it. The same denominator bound gives coefficient bit lengths polynomial in $n,s,d,H$. Over each fixed $\mathbb F_p$ every coefficient takes a constant number of bits. Substituting $T$ gives the two bounds. $\blacksquare$
+
+---
+
+<a id="6_divisors/2_output_bounds::conj::fpt"></a>`conj::fpt`
+
+**Conjecture.**
+There exist a computable function $g$, an absolute constant $C$ and a deterministic algorithm with the following property. Over any field $K$, given a nonzero $f\in K[X_1,\ldots,X_n]$ by its $s$ nonzero terms, let $d=\max_i\deg_{X_i} f$. The algorithm returns one division-free arithmetic circuit over $K$ for each irreducible factor of $f$ up to association, its multiplicity and the corresponding scalar. It uses at most $g(d)(ns)^C$ field operations, counting each call to a univariate factorization oracle over $K$ at the degree of its input.

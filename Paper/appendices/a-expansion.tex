@@ -1,0 +1,54 @@
+\section{Expansion of the factor circuits}\label{app:expansion}
+The factor circuits allow us to recover the terms of each factor
+by sparse interpolation over the input field. We give the bit
+cost of this conversion for both coefficient domains.
+
+\begin{proof}[Proof of Corollary~\ref{cor:expanded}]
+For a single input term the factorization is immediate. Otherwise
+$s\Ge2$ and $d\Ge1$. Compute the factor circuits by
+Theorem~\ref{thm:rational} over $\Q$ and by
+Corollary~\ref{cor:uniform} over $\F_p$. The respective bit costs
+are $s^{O(d)}\poly(n,d,H)$ and $s^{O(d)}\poly(n,d,p)$ with
+absolute constants.
+
+Excluding univariate factorization, the circuit construction takes
+$s^{O(d)}\poly(n,d)$ field operations. Over $\Q$ and for $p\Ge W$
+this follows from Propositions~\ref{prop:sections}
+and~\ref{prop:reconstruction}, since the input field contains
+the $W$ points required in \eqref{eq:points}. For $p<W=(2+n+d)^8$
+even the full bit bound above is $s^{O(d)}\poly(n,d)$.
+
+By \citet[Theorem~1]{BSV20}, each factor has at most
+$T=s^{Cd^2\lceil\log n\rceil}$ terms for an absolute integer $C$.
+Fix one factor $g=\sum_a c_aX^a$. Since $0\Le a_i\Le d$, the map
+\begin{equation*}
+             e(a)=\sum_{i=1}^n a_i(d+1)^{i-1},\qquad
+             0\Le e(a)<(d+1)^n
+\end{equation*}
+is injective on its support.
+Each nonzero difference has at most $n\lceil\log(d+1)\rceil$
+distinct prime divisors. Hence one of the first
+$1+\binom{T}{2}n\lceil\log(d+1)\rceil$ primes separates all the
+$e(a)$ modulo that prime.
+
+For each of these primes $r$, evaluate the circuit at
+$X_i=Z^{(d+1)^{i-1}}$ modulo $Z^r-1$, reducing the exponents
+modulo $r$. Choose an image with the most nonzero terms.
+A separating prime preserves every term, and a collision strictly
+reduces the number of occupied residues. Thus the chosen prime
+separates the support. For each $i$, repeat the evaluation with
+the image of $X_i$ multiplied by an indeterminate $U$. The
+coefficient of $Z^{e(a)\bmod r}$ is $c_aU^{a_i}$, revealing $a_i$.
+
+The primes can be enumerated in $\poly(T,n,d)$ time. Each gate
+uses polynomials of $Z$-degree below $r$ and $U$-degree bounded by
+its formal degree. Thus all evaluations for the at most $nd$
+factors take $\poly(T,n,s,d)$ field operations. Over $\Q$ the
+proof of Lemma~\ref{lem:heights} applies with absolute value
+replaced by the sum of the absolute values of the coefficients.
+This norm is subadditive and submultiplicative, and reduction
+modulo $Z^r-1$ cannot increase it. The same denominator bound
+therefore gives coefficient bit lengths polynomial in $n,s,d,H$.
+Over a fixed $\F_p$ each coefficient takes a constant number of
+bits. Substituting the value of $T$ gives the claimed bounds.
+\end{proof}

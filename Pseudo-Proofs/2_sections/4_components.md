@@ -83,8 +83,8 @@ Finally, the irreducibles $G_C$ have separable, pairwise coprime fibers on each 
 **Proposition (Reconstruction data in characteristic zero or greater than the individual degree).**
 Let $F$ be nonconstant. Suppose $k$ has characteristic zero or characteristic $p>d$ and supplies the $W$ distinct points of [points](../1_preliminaries/3_lifting.md#1_preliminaries/3_lifting::def::points). Then all reconstruction data can be obtained deterministically with at most $N$ univariate factorizations of degrees at most $d$ over $k$ and
 $$
-                    (2+sd)^{O(r+1)}\operatorname{poly}(n)
-                    \ \le\ s^{O(d)}\operatorname{poly}(n,d)
+                    (2+sd)^{O(r+1)}\mathrm{poly}(n)
+                    \ \le\ s^{O(d)}\mathrm{poly}(n,d)
 $$
 additional field operations. Take $r=0$ when $N=1$.
 

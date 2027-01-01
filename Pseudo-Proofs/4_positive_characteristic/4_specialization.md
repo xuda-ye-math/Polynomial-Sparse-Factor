@@ -20,7 +20,7 @@ To build small circuits from the residue coordinates, we need one center where n
 On one axis $Y$, for $1\le M\le m$ put $Q_M=p^{\nu_p(M)}$, the largest power of $p$ dividing $M$. Define
 $$
  C_M(F)=\sum_{h:\,M_h=M} A_{Q_M,h}
-       =F\sum_{\beta:\,\operatorname{mult}_\beta F=M}
+       =F\sum_{\beta:\,\mathrm{mult}_\beta F=M}
                                     \frac{1}{(Y-\beta)^{Q_M}} .
 $$
 Each distinct geometric root is counted once. An empty sum is zero. Indeed $q_h$ divides $Q_M$ for every factor in the first sum. The equality follows from [coordinates](2_residues.md#4_positive_characteristic/2_residues::prop::coordinates), and [units](3_separation.md#4_positive_characteristic/3_separation::prop::units) computes these polynomials from the weights alone and the corresponding unit numerators. The definition also applies after specializing some other coordinates, using the factors and weights of that polynomial.
@@ -60,7 +60,7 @@ Use the factorization for this existence argument only. Over the distinct $h$ of
 
 Its roots are the $q_*$-th powers of all distinct geometric roots of $F$ in $Y$, each once, by [generic](../1_preliminaries/2_fibers.md#1_preliminaries/2_fibers::lem::generic). They are distinct by injectivity of the power map. The degree of $P$ in $Z$ is at most $d$. Its degree in each parameter is at most $d^2$ since $q_*\le d$ and the sum of the individual degrees of the distinct factors is at most $d$ in that parameter. The polynomial
 $$
-            \bigl([Y^m]F\bigr)\operatorname{Res}_Z(P,\partial_ZP)
+            \bigl([Y^m]F\bigr)\mathrm{Res}_Z(P,\partial_ZP)
 $$
 is nonzero and has degree at most $d+2d^3$ in the coordinate being assigned. For the resultant bound use its Sylvester determinant of order at most $2d-1$.
 
@@ -71,7 +71,7 @@ If the witness remains nonzero, the degree of $F$ is preserved, so every factor 
 <a id="4_positive_characteristic/4_specialization::prop::center"></a>`prop::center` << [4_positive_characteristic/1_poles::def::digits](1_poles.md#4_positive_characteristic/1_poles::def::digits), [1_preliminaries/2_fibers::def::center](../1_preliminaries/2_fibers.md#1_preliminaries/2_fibers::def::center), [1_preliminaries/3_lifting::def::points](../1_preliminaries/3_lifting.md#1_preliminaries/3_lifting::def::points)
 
 **Proposition (A common separating center).**
-Assume the points of [points](../1_preliminaries/3_lifting.md#1_preliminaries/3_lifting::def::points) are available in $k$. One can find a separating center for $F$ deterministically in $\operatorname{poly}(n,d,a,\log p,s^L)$ bit operations, without factoring univariate polynomials.
+Assume the points of [points](../1_preliminaries/3_lifting.md#1_preliminaries/3_lifting::def::points) are available in $k$. One can find a separating center for $F$ deterministically in $\mathrm{poly}(n,d,a,\log p,s^L)$ bit operations, without factoring univariate polynomials.
 
 **Proof.**
 

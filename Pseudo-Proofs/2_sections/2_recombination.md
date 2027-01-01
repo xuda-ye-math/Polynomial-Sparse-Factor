@@ -94,7 +94,7 @@ $$
     Q\partial_j A_i^0-A_i^0\partial_j Q
         =Q\partial_i A_j^0-A_j^0\partial_i Q .
 $$
-The solution space over $k$ consists exactly of assignments constant on all the labels from each section factor on the two axes together. Given the univariate factorizations, computing this partition costs $(d+1)^{O(r+1)}\operatorname{poly}(n,s)$ field operations.
+The solution space over $k$ consists exactly of assignments constant on all the labels from each section factor on the two axes together. Given the univariate factorizations, computing this partition costs $(d+1)^{O(r+1)}\mathrm{poly}(n,s)$ field operations.
 
 **Proof.**
 

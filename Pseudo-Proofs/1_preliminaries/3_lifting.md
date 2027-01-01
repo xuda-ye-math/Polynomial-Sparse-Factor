@@ -70,7 +70,7 @@ $$
  R(0,\gamma)=\gamma,\qquad
  S(\alpha_{-i}+TB,R(T,\gamma))\equiv 0\pmod{T^{D+1}}.
 $$
-The circuit has constant depth, size and formal degree polynomial in $n,s,d$, and can be constructed in $\operatorname{poly}(n,s,d)$ field operations.
+The circuit has constant depth, size and formal degree polynomial in $n,s,d$, and can be constructed in $\mathrm{poly}(n,s,d)$ field operations.
 
 **Proof.**
 
@@ -95,7 +95,7 @@ Every gate has polynomial fan-in and only an absolute constant number of layers 
 <a id="1_preliminaries/3_lifting::lem::product"></a>`lem::product` << [def::points](#1_preliminaries/3_lifting::def::points), [1_preliminaries/1_model::def::output](1_model.md#1_preliminaries/1_model::def::output)
 
 **Lemma (A product over conjugates).**
-Let $u_*(V)\in k[V]$ be monic separable of degree $1\le m\le d$, and let $b$ be a positive integer with $m^2b^2<W$. Let $J(V)$ be a polynomial of $V$-degree at most $b$ given by a division-free circuit over $k$ with other indeterminates allowed. The product of $J(\gamma)$ over all roots $\gamma$ of $u_*$ has a circuit over $k$ with a constant increase in depth and polynomial increase in size and formal degree. The extra scalar computations cost $\operatorname{poly}(n,d)$ field operations.
+Let $u_*(V)\in k[V]$ be monic separable of degree $1\le m\le d$, and let $b$ be a positive integer with $m^2b^2<W$. Let $J(V)$ be a polynomial of $V$-degree at most $b$ given by a division-free circuit over $k$ with other indeterminates allowed. The product of $J(\gamma)$ over all roots $\gamma$ of $u_*$ has a circuit over $k$ with a constant increase in depth and polynomial increase in size and formal degree. The extra scalar computations cost $\mathrm{poly}(n,d)$ field operations.
 
 **Proof.**
 

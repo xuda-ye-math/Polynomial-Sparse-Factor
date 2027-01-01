@@ -25,7 +25,7 @@ Over $\mathbb Q$, let $H$ be the maximum bit length of the numerators and positi
 The binary header specifies $n,s,d$ and the field in $O(\log(2+ns(d+1)))$ bits for a fixed field, with $O(\log p)$ additional bits when $p$ is part of the input. Apart from the header, the length of this encoding in bits is
 $$
      \ell_{\mathrm{in}}=sn\lceil\log_2(d+1)\rceil+
-                          \sum_{j=1}^s\operatorname{bits}(c_j).
+                          \sum_{j=1}^s\mathrm{bits}(c_j).
 $$
 Here the coefficient length includes any delimiters. It is $O(H)$ per rational, using a length prefix for each signed integer, and $\lceil\log_2 p\rceil$ per prime field element using fixed-width residues. The corresponding dense table on the exponent box has $(d+1)^n$ coefficient slots.
 
@@ -68,15 +68,15 @@ For each $b_i>0$, output the input $X_i$ as a depth-zero circuit with multiplici
 **Definition (Polynomial used in the proof).**
 For the intermediate calculations, $k$ denotes $\mathbb Q$ or a finite field of characteristic $p$. We work with the nonconstant polynomial $F$ of [monomial](#1_preliminaries/1_model::lem::monomial), viewed over $k$. Write $N$ for the number of remaining variables and $d_i=\deg_{X_i}F$. Thus $N\le n$, $s\ge 2$ and $1\le d_i\le d$. A field operation includes an equality test. A univariate factorization returns the distinct monic irreducible factors and their multiplicities.
 
-The notation $\operatorname{poly}$ has absolute exponents. All logarithms without a subscript have base two.
+The notation $\mathrm{poly}$ has absolute exponents. All logarithms without a subscript have base two.
 
 ---
 
 <a id="1_preliminaries/1_model::rem::scope"></a>`rem::scope` << [def::input](#1_preliminaries/1_model::def::input), [def::output](#1_preliminaries/1_model::def::output)
 
 **Remark (Comparison of output problems).**
-The factor sparsity estimate of [BSV](../references.md#references::ref::BSV) leads to deterministic algorithms that expand the factors. In the notation here, [CS](../references.md#references::ref::CS) gives a $\operatorname{poly}(n,d!,s^d)$ algorithm for finding the divisors with at most $s$ terms after removal of $M(f)$. Its bound for complete factorization is $\operatorname{poly}(n,s^{d^2\log n})$ for $n\ge 2$. These comparisons suppress the separate field costs in the cited works.
+The factor sparsity estimate of [BSV](../references.md#references::ref::BSV) leads to deterministic algorithms that expand the factors. In the notation here, [CS](../references.md#references::ref::CS) gives a $\mathrm{poly}(n,d!,s^d)$ algorithm for finding the divisors with at most $s$ terms after removal of $M(f)$. Its bound for complete factorization is $\mathrm{poly}(n,s^{d^2\log n})$ for $n\ge 2$. These comparisons suppress the separate field costs in the cited works.
 
-In characteristic zero or greater than $d$, [BKRS](../references.md#references::ref::BKRS) gives a $\operatorname{poly}(n,d!,s^d)$ algorithm producing a list of constant-depth circuits covering every divisor of $F$ up to a scalar. The circuits may use an extension field, and the list may contain nondivisors.
+In characteristic zero or greater than $d$, [BKRS](../references.md#references::ref::BKRS) gives a $\mathrm{poly}(n,d!,s^d)$ algorithm producing a list of constant-depth circuits covering every divisor of $F$ up to a scalar. The circuits may use an extension field, and the list may contain nondivisors.
 
 The [complete factorization](#1_preliminaries/1_model::def::output) identifies each irreducible over the input field and its multiplicity, even when its expanded support is unknown. The degree parameter bounds the input itself. A separate result of [BKRS](../references.md#references::ref::BKRS) permits a higher individual degree for the input than for the factors sought.

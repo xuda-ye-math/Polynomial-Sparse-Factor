@@ -20,7 +20,7 @@ The axis factorizations identify groups of conjugate roots over $\mathbb Q$. The
 **Theorem $1$ (Rational coefficients).**
 Let $f\in\mathbb Q[X_1,\ldots,X_n]$ be nonzero and given by its $s$ terms. Let $d=\max_i\deg_{X_i}f$ and let $H$ be the maximum bit length of the numerators and denominators of its coefficients in lowest terms. A deterministic algorithm computes the complete irreducible factorization of $f$ over $\mathbb Q$, including all multiplicities and the corresponding scalar, in
 $$
-                        s^{O(d)}\operatorname{poly}(n,d,H)
+                        s^{O(d)}\mathrm{poly}(n,d,H)
 $$
 bit operations. Each factor is represented by a constant-depth division-free arithmetic circuit over $\mathbb Q$ with size and formal degree polynomial in $n,s,d$. The scalar and all circuit constants have bit length polynomial in $n,s,d,H$.
 
@@ -37,7 +37,7 @@ Construct all normalized irreducibles by [reconstruction](../1_preliminaries/4_c
 **Corollary (Few distinct exponents in each variable).**
 For the rational input in [rational](#3_rationals/2_factorization::thm::rational), let $t$ be the largest number of distinct exponents of any one variable among the input terms, counting zero when it occurs. The same output can be computed in
 $$
-                   (2+sd)^{O(t)}\operatorname{poly}(n,H)
+                   (2+sd)^{O(t)}\mathrm{poly}(n,H)
 $$
 bit operations. For example, if the exponents of each $X_i$ lie in $\{0,1,a_i\}$ with $a_i\ge2$, then $t\le3$ and the time is polynomial in $n,s,d,H$ even when the $a_i$ grow.
 

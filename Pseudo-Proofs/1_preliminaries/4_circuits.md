@@ -20,7 +20,7 @@ $$
               U_h(X)=\frac{h(X)}{h(\alpha)},\qquad
               F=F(\alpha)\prod_h U_h^{e_h}
 $$
-in $\operatorname{poly}(n,s,d)$ field operations. Each $U_h$ has a division-free circuit over $k$ of absolute constant depth and size and formal degree polynomial in $n,s,d$.
+in $\mathrm{poly}(n,s,d)$ field operations. Each $U_h$ has a division-free circuit over $k$ of absolute constant depth and size and formal degree polynomial in $n,s,d$.
 
 **Proof.**
 

@@ -52,11 +52,11 @@ The formula for $\tau(F)$ is unique factorization, and the first inequality uses
 Over $\mathbb Q$ or $\mathbb F_p$, one can compute $M(f)$ and one representative of every divisor of $f/M(f)$ up to scalars, with no other entries. After complete factorization the additional bit cost is
 $$
  \begin{cases}
-       \tau(F)\operatorname{poly}(n,s,d,H) &\text{over }\mathbb Q,\\
-       \tau(F)\operatorname{poly}(n,s,d,\log p) &\text{over }\mathbb F_p .
+       \tau(F)\mathrm{poly}(n,s,d,H) &\text{over }\mathbb Q,\\
+       \tau(F)\mathrm{poly}(n,s,d,\log p) &\text{over }\mathbb F_p .
  \end{cases}
 $$
-The total bit costs, including factorization, are $s^{O(d)}\operatorname{poly}(n,d,H)$ over $\mathbb Q$ and $s^{O(d)}\operatorname{poly}(n,d,p)$ over $\mathbb F_p$, uniformly in $p$. Each representative is given by a division-free circuit over the input field of size polynomial in $n,s,d$, with constant depth over $\mathbb Q$ and depth $O(\log(2+nsd))$ over $\mathbb F_p$.
+The total bit costs, including factorization, are $s^{O(d)}\mathrm{poly}(n,d,H)$ over $\mathbb Q$ and $s^{O(d)}\mathrm{poly}(n,d,p)$ over $\mathbb F_p$, uniformly in $p$. Each representative is given by a division-free circuit over the input field of size polynomial in $n,s,d$, with constant depth over $\mathbb Q$ and depth $O(\log(2+nsd))$ over $\mathbb F_p$.
 
 **Proof.**
 

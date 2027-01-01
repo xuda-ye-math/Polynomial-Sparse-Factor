@@ -14,7 +14,7 @@ Even at a nonzero value of the input, a prime-field point may fail to separate t
 <a id="5_prime_fields/1_arithmetic::lem::field"></a>`lem::field` << [1_preliminaries/1_model::def::input](../1_preliminaries/1_model.md#1_preliminaries/1_model::def::input), [1_preliminaries/3_lifting::def::points](../1_preliminaries/3_lifting.md#1_preliminaries/3_lifting::def::points)
 
 **Lemma (Supplying the points).**
-For a prime $p$, a finite field $k$ containing $\mathbb F_p$, a power basis of degree $a$ over $\mathbb F_p$, and $W$ distinct elements of $k$ can be obtained deterministically in $\operatorname{poly}(n,d,\log p)$ bit operations. We can use
+For a prime $p$, a finite field $k$ containing $\mathbb F_p$, a power basis of degree $a$ over $\mathbb F_p$, and $W$ distinct elements of $k$ can be obtained deterministically in $\mathrm{poly}(n,d,\log p)$ bit operations. We can use
 $$
              a=\max\{1,\lceil\log_p W\rceil\}.
 $$
@@ -33,7 +33,7 @@ Use the first irreducible found to present $k$ as a quotient of a polynomial rin
 <a id="5_prime_fields/1_arithmetic::lem::univariate"></a>`lem::univariate`
 
 **Lemma (Deterministic univariate factorization).**
-For a finite field $k$ in a power basis of degree $a$ over $\mathbb F_p$, the complete monic factorization of a nonzero univariate polynomial of degree at most $d$ over $k$ can be computed deterministically in $\operatorname{poly}(d,a,p)$ bit operations.
+For a finite field $k$ in a power basis of degree $a$ over $\mathbb F_p$, the complete monic factorization of a nonzero univariate polynomial of degree at most $d$ over $k$ can be computed deterministically in $\mathrm{poly}(d,a,p)$ bit operations.
 
 **Proof.**
 

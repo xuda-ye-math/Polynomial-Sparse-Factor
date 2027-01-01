@@ -1,15 +1,11 @@
 \section{Introduction}\label{sec:introduction}
-For a fixed number of variables, deterministic polynomial-time
-algorithms for factoring dense polynomials over $\Q$ and over fixed
-finite fields follow from the multivariate reductions of
-\citet{Kal85,Len85} and the univariate algorithms of \citet{LLL82}
-and \citet{Ber67,Ber70}. A polynomial in $n$ variables of
-individual degree $d$ has a dense coefficient array of
-size $(d+1)^n$, even if only $s$ of its entries are nonzero. In the
-sparse representation one specifies just these $s$ coefficients and
-their exponent vectors. We study deterministic factorization for
-sparse inputs of bounded individual degree and arbitrarily many
-variables. All logarithms are binary unless indicated otherwise.
+A sparse polynomial in $n$ variables is specified by its $s$ nonzero
+coefficients and their exponent vectors. We study deterministic
+factorization over $\Q$ and fixed prime fields when the individual
+degree $d$ is bounded and the number of variables is unrestricted.
+The choice of output representation affects the complexity even
+when the input consists of only a few terms. All logarithms are
+binary unless indicated otherwise.
 
 The sparsity of a polynomial need not be preserved under factorization.
 In their work on randomized sparse factorization, \citet{GK85} gave
@@ -20,6 +16,31 @@ construction gives an $s$-term polynomial over any field with an
 irreducible factor having $(s/2)^{\log d}+1$ terms
 (Proposition~\ref{prop:expanded}). Thus the exponent of $s$ needed
 to write the expanded factors is unbounded as $d$ increases.
+
+An expanded factor gives direct access to its coefficients and
+monomials. In nonlinear optimization, for example, a solver may
+instead need the value and gradient of a polynomial constraint
+at each trial point. When a factor over $\Q$ defines such a
+constraint, the solver can reuse its circuit throughout the
+iteration. For a circuit with $L$ wires, evaluation and reverse
+differentiation together take $O(L)$ arithmetic operations.
+After replacing sums and products by binary gates, a forward
+traversal gives all intermediate values and a reverse traversal
+applies the chain rule once per wire.
+
+The factor in Proposition~\ref{prop:expanded} illustrates the
+difference. When $d=2^k$, it can be written as
+\begin{equation*}
+  Y+\prod_{i=1}^m(1+X_i+\cdots+X_i^{d-1})
+   =Y+\prod_{i=1}^m\prod_{j=0}^{k-1}(1+X_i^{2^j}).
+\end{equation*}
+Its expansion has $d^m+1$ terms. Repeated squaring gives a
+division-free circuit using $O(m\log d)$ operations. For $m=10$
+and $d=16$, the expansion has $2^{40}+1$ terms, whereas the
+expression on the right takes $30$ squarings, $39$ further
+multiplications and $41$ additions to evaluate. The size of a
+factor circuit thus bounds the arithmetic cost of using the
+factor at each new point.
 
 For sparse inputs, \citet{SV10} gave a deterministic polynomial-time
 factorization algorithm in the multilinear case and \citet{Vol17}
@@ -65,14 +86,14 @@ field, and the list may contain nondivisors. The authors ask how to
 eliminate the extra entries and how to extend the result to small
 characteristic \citep[Section~6]{BKRS26}.
 
-We give deterministic polynomial-time algorithms for complete
-irreducible factorization at every fixed individual degree over
-$\Q$ and over each fixed prime field. The output contains exactly one
-circuit for each irreducible factor up to association, with no bound
-assumed on the sparsity of the factors. We allow unbounded fan-in and
-measure circuit size by the number of wires, counted with
-multiplicity. The running times include the cost of writing the output.
+For each fixed individual degree, we compute the complete irreducible
+factorization in deterministic polynomial time over $\Q$ and each
+fixed prime field. We give one circuit for each irreducible factor
+up to association, without any assumption on its sparsity. We allow
+unbounded fan-in and count wires with multiplicity. The running
+times include the cost of writing the output.
 
+\Needspace{12\baselineskip}
 \begin{maintheorem}\label{thm:rational}
 Let $f\in\Q[X_1,\ldots,X_n]$ be nonzero and given by its $s$ terms.
 Let $d=\max_i\deg_{X_i} f$ and let $H$ be the maximum bit length of the
@@ -102,11 +123,38 @@ $\F_p$ of depth $O(\log(2+nsd))$. Its size and formal degree are
 polynomial in $n,s,d$.
 \end{maintheorem}
 
-For each fixed $p$, the $O_p(\log d)$ exponent of $s$ in
-Theorem~\ref{thm:prime} matches, up to a constant factor, the
-$\Omega(\log d)$ lower bound for writing all irreducible factors
-in expanded form over $\F_p$ (Proposition~\ref{prop:expanded}).
-This lower bound does not apply to circuit output. Over $\Q$ we
+In Table~\ref{tab:outputs}, the two divisor lists in rows three and
+four are taken up to scalars after removal of the largest monomial
+divisor. The fourth row allows additional candidates.
+
+\begin{table}[!ht]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\textbf{Input and field} & \textbf{Output} & \textbf{Running time} & \textbf{Source}\\
+\midrule
+Sparse, any field & Expanded factors & $s^{O(d^7\log n)}$ & \citep{BSV20}\\
+Sparse, any field & Expanded factors & $\poly(n,s^{d^2\log n})$ & \citep{CS26}\\
+Sparse, any field & $s$-sparse divisors & $\poly(n,d!,s^d)$ & \citep{CS26}\\
+Sparse, char.~$0$ or $>d$ & Candidate circuits & $\poly(n,d!,s^d)$ & \citep{BKRS26}\\
+\midrule
+Sparse, $\Q$ & Factor circuits & $s^{O(d)}\poly(n,d,H)$ & Theorem~\ref{thm:rational}\\
+Sparse, fixed $\F_p$ & Factor circuits & $s^{O_p(\log d)}\poly(n,d)$ & Theorem~\ref{thm:prime}\\
+\bottomrule
+\end{tabular*}
+\caption{Deterministic factorization for $n\Ge2$ variables.
+The last two bounds count bit operations. The first four give algebraic bounds
+with the cost of univariate factorization suppressed.}
+\label{tab:outputs}
+\end{table}
+
+Both running times include the cost of writing the factor circuits.
+Listing the nonzero terms of each factor is a separate output problem.
+Over both fields, Proposition~\ref{prop:expanded} gives a lower
+bound for such lists. Over $\Q$ we
 adapt the construction of \citet{BHS26} to obtain a single
 irreducible factor with $s^{\Omega(d^{1/3}/\log d)}$ terms.
 Thus $s^{O(\log d)}\poly(n,d,H)$ time is impossible for expanded
@@ -126,6 +174,27 @@ $\log(d+1)$, with the latter expression covering $d=0,1$.
 Both theorems use the numerical value of $d$. Polynomial dependence
 on $\log d$ is impossible in general, even for univariate binomials
 (Propositions~\ref{prop:length} and~\ref{prop:length-rational}).
+
+Sparse interpolation recovers the nonzero terms of the factors.
+Over $\Q$ and fixed prime fields, this gives the same order of
+the exponent of $s$ as \citet[Theorem~1.12]{CS26} for expanded
+output. In both cases the bound is $s^{O(d^2\log n)}\poly(n,d)$
+field operations, excluding univariate factorization.
+Appendix~\ref{app:expansion} proves the following bit bounds.
+
+\begin{maincorollary}\label{cor:expanded}
+For $n\Ge2$, the complete irreducible factorization, including
+multiplicities and the scalar, can be computed deterministically
+with each factor given by its nonzero terms in
+\begin{equation*}
+   \begin{cases}
+    s^{O(d^2\log n)}\poly(n,d,H) & \text{over $\Q$,}\\
+    s^{O(d^2\log n)}\poly(n,d) & \text{over each fixed $\F_p$}
+   \end{cases}
+\end{equation*}
+bit operations under the respective hypotheses of
+Theorems~\ref{thm:rational} and~\ref{thm:prime}.
+\end{maincorollary}
 
 After removing the largest monomial divisor, we can list all
 divisors up to scalars, each exactly once. There are at most $s^d$

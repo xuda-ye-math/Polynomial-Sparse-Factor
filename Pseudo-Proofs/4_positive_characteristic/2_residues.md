@@ -22,7 +22,7 @@ $$
 Let $V_q$ be the following $\mathbb F_p$-vector space of numerators $A\in k[U,Y]$. Put $A_r=0$ whenever $P_r=0$. For each nonzero $P_r$ require
 $$
  \deg_Z A_r<\deg_Z P_r,\qquad
- \operatorname{supp}_U A_r\subseteq\mathcal U,\qquad
+ \mathrm{supp}_U A_r\subseteq\mathcal U,\qquad
  D_Z^{[p-1]}\bigl(A_rP_r^{p-1}\bigr)=A_r^p .
 $$
 Here $P_r,A_r$ are polynomials in $U,Z$. Require also $A_rP_t=A_tP_r$ for every pair $r,t$. Thus $R_A=A_r/P_r$ is independent of the nonzero denominator chosen, and $A/F=R_A(U,Y^q)$. Every numerator has $Y$-degree less than $m$ and individual $U$-degrees at most $d$.
@@ -90,7 +90,7 @@ For nonzero $P_r$, the $Z$-degree drops and no individual $U$-degree increases. 
 <a id="4_positive_characteristic/2_residues::lem::basis"></a>`lem::basis` << [def::space](#4_positive_characteristic/2_residues::def::space), [4_positive_characteristic/1_poles::def::digits](1_poles.md#4_positive_characteristic/1_poles::def::digits)
 
 **Lemma (Computing a basis without specialization).**
-A basis of each $V_q$ can be computed deterministically in $\operatorname{poly}(n,d,a,\log p,s^L)$ bit operations.
+A basis of each $V_q$ can be computed deterministically in $\mathrm{poly}(n,d,a,\log p,s^L)$ bit operations.
 
 **Proof.**
 

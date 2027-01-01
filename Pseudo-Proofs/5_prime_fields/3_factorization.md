@@ -22,7 +22,7 @@ In characteristic $p$ the support calculation uses $p-1$ choices of input terms 
 **Theorem $2$ (Prime field coefficients).**
 Fix a prime $p$. Let $f\in\mathbb F_p[X_1,\ldots,X_n]$ be nonzero and given by its $s$ terms, and let $d=\max_i\deg_{X_i}f$. A deterministic algorithm computes the complete irreducible factorization of $f$ over $\mathbb F_p$, including all multiplicities and the corresponding scalar, in
 $$
-                    s^{O_p(\log d)}\operatorname{poly}(n,d)
+                    s^{O_p(\log d)}\mathrm{poly}(n,d)
 $$
 bit operations. Each factor is represented by a division-free arithmetic circuit over $\mathbb F_p$ of depth $O(\log(2+nsd))$ with size and formal degree polynomial in $n,s,d$.
 
@@ -30,16 +30,16 @@ bit operations. Each factor is represented by a division-free arithmetic circuit
 
 Apply [monomial](../1_preliminaries/1_model.md#1_preliminaries/1_model::lem::monomial). A constant remainder supplies the scalar and requires no further factorization. Otherwise $d\ge 1$ and $s\ge 2$. Use [field](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::field) to supply the points. The degree $a$ of the resulting field over $\mathbb F_p$ is $O(\log(2+n+d))$.
 
-The algorithm of [positive](../4_positive_characteristic/5_branches.md#4_positive_characteristic/5_branches::prop::positive) computes the factorization over this field at a separating center. There are at most $n$ univariate factorizations, which cost $\operatorname{poly}(n,d,a,p)$ bit operations in total by [univariate](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::univariate).
+The algorithm of [positive](../4_positive_characteristic/5_branches.md#4_positive_characteristic/5_branches::prop::positive) computes the factorization over this field at a separating center. There are at most $n$ univariate factorizations, which cost $\mathrm{poly}(n,d,a,p)$ bit operations in total by [univariate](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::univariate).
 
 Compute the normalized products $V_r$ and multiplicities $e_r$ by [orbits](2_descent.md#5_prime_fields/2_descent::lem::orbits). For each product choose a coordinate polynomial $W_r$ with $W_r(\alpha)\ne0$ by [constants](2_descent.md#5_prime_fields/2_descent::lem::constants). Since $W_r=W_r(\alpha)V_r$, the scalar is $F(\alpha)/\prod_r W_r(\alpha)^{e_r}$. It lies in $\mathbb F_p$ since $F$ and the $W_r$ have prime field coefficients. Restore the removed variable factors. The coordinate circuits have the stated size, formal degree and depth.
 
 In fact, even for a variable prime, this calculation uses
 $$
               s^{O((p-1)\lceil\log_p(d+1)\rceil)}
-                          \operatorname{poly}(n,d,\log p)
+                          \mathrm{poly}(n,d,\log p)
 $$
-bit operations, with an absolute exponent constant. Indeed for a nonconstant remainder the exponent parameter $L$ in [digits](../4_positive_characteristic/1_poles.md#4_positive_characteristic/1_poles::def::digits) satisfies $p\le s^L$, absorbing the univariate cost. A monomial is handled directly in time polynomial in $n,d,\log p$. For fixed $p$ the resulting bound is $s^{O_p(\log(d+1))}\operatorname{poly}(n,d)$. $\blacksquare$
+bit operations, with an absolute exponent constant. Indeed for a nonconstant remainder the exponent parameter $L$ in [digits](../4_positive_characteristic/1_poles.md#4_positive_characteristic/1_poles::def::digits) satisfies $p\le s^L$, absorbing the univariate cost. A monomial is handled directly in time polynomial in $n,d,\log p$. For fixed $p$ the resulting bound is $s^{O_p(\log(d+1))}\mathrm{poly}(n,d)$. $\blacksquare$
 
 ---
 
@@ -48,11 +48,11 @@ bit operations, with an absolute exponent constant. Indeed for a nonconstant rem
 **Corollary (The prime as part of the input).**
 For any prime $p$ given in binary the same factorization can be computed deterministically in
 $$
-                    s^{O(d)}\operatorname{poly}(n,d,p)
+                    s^{O(d)}\mathrm{poly}(n,d,p)
 $$
 bit operations. More precisely, apart from at most $n$ factorizations of univariate polynomials of degrees at most $d$ over $\mathbb F_p$ itself, the bit cost is
 $$
-                    s^{O(d)}\operatorname{poly}(n,d,\log p).
+                    s^{O(d)}\mathrm{poly}(n,d,\log p).
 $$
 The constants in these bounds are independent of $p$.
 
@@ -64,7 +64,7 @@ $$
 $$
 Use the explicit bound in the proof of [prime](#5_prime_fields/3_factorization::thm::prime), including the univariate operations in the stated overhead.
 
-If $p>d$, use [field](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::field) and [sections](../2_sections/4_components.md#2_sections/4_components::prop::sections) instead. The section method uses at most one univariate factorization per occurring variable. Apply [reconstruction](../1_preliminaries/4_circuits.md#1_preliminaries/4_circuits::prop::reconstruction), [orbits](2_descent.md#5_prime_fields/2_descent::lem::orbits) and [constants](2_descent.md#5_prime_fields/2_descent::lem::constants). All remaining field operations are in a field of bit length $O(\log p+\log(2+n+d))$, and their number is $s^{O(d)}\operatorname{poly}(n,d)$. If $p<W$ with $W$ as in [points](../1_preliminaries/3_lifting.md#1_preliminaries/3_lifting::def::points), the univariate work over the auxiliary field takes $\operatorname{poly}(n,d)$ bit operations by [univariate](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::univariate). If $p\ge W$, the field is $\mathbb F_p$ itself. This proves the reduction. Charging the latter calls by [univariate](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::univariate) proves the first bound. $\blacksquare$
+If $p>d$, use [field](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::field) and [sections](../2_sections/4_components.md#2_sections/4_components::prop::sections) instead. The section method uses at most one univariate factorization per occurring variable. Apply [reconstruction](../1_preliminaries/4_circuits.md#1_preliminaries/4_circuits::prop::reconstruction), [orbits](2_descent.md#5_prime_fields/2_descent::lem::orbits) and [constants](2_descent.md#5_prime_fields/2_descent::lem::constants). All remaining field operations are in a field of bit length $O(\log p+\log(2+n+d))$, and their number is $s^{O(d)}\mathrm{poly}(n,d)$. If $p<W$ with $W$ as in [points](../1_preliminaries/3_lifting.md#1_preliminaries/3_lifting::def::points), the univariate work over the auxiliary field takes $\mathrm{poly}(n,d)$ bit operations by [univariate](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::univariate). If $p\ge W$, the field is $\mathbb F_p$ itself. This proves the reduction. Charging the latter calls by [univariate](1_arithmetic.md#5_prime_fields/1_arithmetic::lem::univariate) proves the first bound. $\blacksquare$
 
 
 ---

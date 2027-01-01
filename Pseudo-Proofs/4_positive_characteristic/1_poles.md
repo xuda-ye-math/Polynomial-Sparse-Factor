@@ -67,7 +67,7 @@ Consequently $Bv=v'+\sum_j p^j\sum_\ell v_{j\ell}$ for some $U$-exponent $v'$ of
 **Lemma (Linear divisibility test).**
 Given a polynomial $P(U,Y)$ with $b_0$ terms and individual degrees at most $d(d+1)$, one can test $F\mid P$ in $K_U[Y]$ deterministically in
 $$
-                  \operatorname{poly}(n,d,a,\log p,b_0,s^L)
+                  \mathrm{poly}(n,d,a,\log p,b_0,s^L)
 $$
 bit operations. For a linear combination of given polynomials one obtains linear equations for its coefficients at cost polynomial in the same parameters, with $b_0$ replaced by the total number of input terms.
 

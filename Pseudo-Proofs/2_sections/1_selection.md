@@ -39,7 +39,7 @@ One has
 $$
                 r\le \min\{4t,s,N-2\},\qquad t\le d+1 .
 $$
-All minors needed to select the coordinates can be computed in $(s+1)^{O(r+1)}\operatorname{poly}(n,d)$ operations on field elements and exponent vectors. Each selected determinant has individual degrees at most $rd$.
+All minors needed to select the coordinates can be computed in $(s+1)^{O(r+1)}\mathrm{poly}(n,d)$ operations on field elements and exponent vectors. Each selected determinant has individual degrees at most $rd$.
 
 **Proof.**
 
@@ -71,7 +71,7 @@ It separates the selected sections if it passes these tests and, for each sectio
 **Lemma (A common point).**
 A point separating the selected sections can be found deterministically without univariate factorization. Including the computation of the sections, the cost is
 $$
-                      (2+sd)^{O(r+1)}\operatorname{poly}(n).
+                      (2+sd)^{O(r+1)}\mathrm{poly}(n).
 $$
 Over $\mathbb Q$ the point and the trial points can be taken integral with bit lengths polynomial in $n,d$.
 

@@ -49,7 +49,7 @@ Let $Q$ be the product of the input denominators. At formal degree $w$ the denom
 **Proposition (Rational cost of the section algorithm).**
 For the nonconstant remainder $F$ over $\mathbb Q$, let $H$ be the coefficient height parameter in [input](../1_preliminaries/1_model.md#1_preliminaries/1_model::def::input). The reconstruction data and the output circuits for $F$ are computable in
 $$
-                        (2+sd)^{O(r+1)}\operatorname{poly}(n,H)
+                        (2+sd)^{O(r+1)}\mathrm{poly}(n,H)
 $$
 bit operations, with $r=0$ for $N=1$. The scalar $F(\alpha)$ and all circuit constants have bit lengths polynomial in $n,s,d,H$.
 
@@ -69,7 +69,7 @@ bit operations, with $r=0$ for $N=1$. The scalar $F(\alpha)$ and all circuit con
 
    In synthetic division one can use explicit sums of coefficients of the section times powers of the lifted root of orders at most $d$. Reducing each resulting power of $V$ modulo $u$ is a precomputed linear map on polynomially many powers, and trace is another such map. The mixed derivative equation adds only one multiplication by known input data.
 
-   Hence the scalar computation producing the equation entries has polynomial formal degree in $n,s,d$ and size at most $(d+1)^{O(r+1)}\operatorname{poly}(n,s)$. By [weight](#3_rationals/1_heights::lem::weight) all entries and intermediate values have bit lengths polynomial in this size and $H$. The same bit cost bound, with a change of absolute exponent, follows for solving the systems by [arithmetic](#3_rationals/1_heights::lem::arithmetic). Only equality of entries of the resulting basis vectors is needed to build the graph.
+   Hence the scalar computation producing the equation entries has polynomial formal degree in $n,s,d$ and size at most $(d+1)^{O(r+1)}\mathrm{poly}(n,s)$. By [weight](#3_rationals/1_heights::lem::weight) all entries and intermediate values have bit lengths polynomial in this size and $H$. The same bit cost bound, with a change of absolute exponent, follows for solving the systems by [arithmetic](#3_rationals/1_heights::lem::arithmetic). Only equality of entries of the resulting basis vectors is needed to build the graph.
 
 3. **Constants of the output.**
    Use [sections](../2_sections/4_components.md#2_sections/4_components::prop::sections) and [reconstruction](../1_preliminaries/4_circuits.md#1_preliminaries/4_circuits::prop::reconstruction). The sparse equations are derivatives of the remainder $F$. Neither the large arrays nor the vectors obtained by elimination supply circuit constants. The derivative inverses, the interpolation weights and the label polynomials have polynomial bit length by [arithmetic](#3_rationals/1_heights::lem::arithmetic). Evaluating the cleared polynomial at $\alpha$ and dividing by the common multiplier gives $F(\alpha)$, also of polynomial bit length.

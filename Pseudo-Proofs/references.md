@@ -5,7 +5,7 @@ imports: []
 
 # References
 
-The only external algorithm needed for the time bounds is deterministic univariate factorization over the rationals. The other entries give the earlier problems, output conventions and the alternant construction used for a lower bound.
+The only external algorithm needed for the time bounds is deterministic univariate factorization over the rationals. The expanded factorization bound also uses the factor sparsity theorem of Bhargava, Saraf and Volkovich. The other entries give the earlier problems, output conventions and the alternant construction used for a lower bound.
 
 ---
 
