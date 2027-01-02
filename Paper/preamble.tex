@@ -34,13 +34,13 @@
 \numberwithin{equation}{section}
 \newtheorem{maintheorem}{Theorem}
 \newtheorem{maincorollary}{Corollary}
-\newtheorem{lemma}{Lemma}[section]
-\newtheorem{theorem}[lemma]{Theorem}
-\newtheorem{proposition}[lemma]{Proposition}
-\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{lemma}[maintheorem]{Lemma}
+\newtheorem{theorem}[maintheorem]{Theorem}
+\newtheorem{proposition}[maintheorem]{Proposition}
+\newtheorem{corollary}[maintheorem]{Corollary}
 \theorembodyfont{\normalfont}
-\newtheorem{definition}[lemma]{Definition}
-\newtheorem{remark}[lemma]{Remark}
+\newtheorem{definition}[maintheorem]{Definition}
+\newtheorem{remark}[maintheorem]{Remark}
 \newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\ }{\unskip\nobreak\hfill\enskip\mbox{$\square$}\par\medskip}
 
 \newcommand{\Le}{\leqslant}

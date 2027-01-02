@@ -26,7 +26,7 @@ $$
 
 bit operations and returns circuits of depth $O(\log(2+nsd))$. It recovers each irreducible factor even when $p$ divides its multiplicity. [Proof of Theorem 2](Paper/main.pdf#page=28)
 
-Both bounds use the numerical value of $d$. In asymptotic running times, $\log d$ abbreviates $\log(d+1)$. The circuits have unbounded fan-in, polynomially many wires and formal degree polynomial in $n,s,d$. When $p$ is part of the input, [Corollary 4.17](Paper/main.pdf#page=29) gives a uniform bound of $s^{O(d)}\mathrm{poly}(n,d,p)$ bit operations.
+Both bounds use the numerical value of $d$. In asymptotic running times, $\log d$ abbreviates $\log(d+1)$. The circuits have unbounded fan-in, polynomially many wires and formal degree polynomial in $n,s,d$. When $p$ is part of the input, [Corollary 39](Paper/main.pdf#page=29) gives a uniform bound of $s^{O(d)}\mathrm{poly}(n,d,p)$ bit operations.
 
 ### Expanded factors and circuit output
 
@@ -34,7 +34,7 @@ Both bounds use the numerical value of $d$. In asymptotic running times, $\log d
 
 Over both $\mathbb Q$ and every fixed prime field, [one irreducible factor can have $(s/2)^{\log_2 d}+1$ terms](Paper/main.pdf#page=31) for $s=2^{m+1}$, $m\ge 1$, and $d\ge 2$. This gives a lower bound on the time needed to list the terms of the factors. The term count gives no lower bound on the time needed to compute the circuits in Theorems 1 and 2.
 
-Over $\mathbb Q$, [Proposition 5.8](Paper/main.pdf#page=33) gives examples with $n=O(d)$ and $H=O(d\log d)$ in which one irreducible factor has at least $s^{\Omega(d^{1/3}/\log d)}$ terms. This rules out $s^{O(\log d)}\mathrm{poly}(n,d,H)$ time for expanded factorization.
+Over $\mathbb Q$, [Proposition 47](Paper/main.pdf#page=33) gives examples with $n=O(d)$ and $H=O(d\log d)$ in which one irreducible factor has at least $s^{\Omega(d^{1/3}/\log d)}$ terms. This rules out $s^{O(\log d)}\mathrm{poly}(n,d,H)$ time for expanded factorization.
 
 **[Conjecture](Paper/main.pdf#page=33).** There exist a computable function $g$, an absolute constant $C$ and a deterministic algorithm with the following property. Over any field $K$, given a nonzero $f\in K[X_1,\ldots,X_n]$ by its $s$ nonzero terms, let $d=\max_i\deg_{X_i} f$. The algorithm returns one division-free arithmetic circuit over $K$ for each irreducible factor of $f$ up to association, its multiplicity and the corresponding scalar. It uses at most $g(d)(ns)^C$ field operations, counting each call to a univariate factorization oracle over $K$ at the degree of its input.
 
@@ -66,7 +66,7 @@ $$
 
 输出电路的深度为 $O(\log(2+nsd))$。即使 $p$ 整除某个不可约因子的重数，算法仍能恢复该因子本身。[定理 2 的证明](Paper/main.pdf#page=28)
 
-两个时间界都使用 $d$ 的数值。渐近时间界中的 $\log d$ 是 $\log(d+1)$ 的简写。电路允许无界扇入，连线数和形式次数均为 $n,s,d$ 的多项式量级。当素数 $p$ 也是输入的一部分时，[推论 4.17](Paper/main.pdf#page=29) 给出统一的比特复杂度上界 $s^{O(d)}\mathrm{poly}(n,d,p)$。
+两个时间界都使用 $d$ 的数值。渐近时间界中的 $\log d$ 是 $\log(d+1)$ 的简写。电路允许无界扇入，连线数和形式次数均为 $n,s,d$ 的多项式量级。当素数 $p$ 也是输入的一部分时，[推论 39](Paper/main.pdf#page=29) 给出统一的比特复杂度上界 $s^{O(d)}\mathrm{poly}(n,d,p)$。
 
 ### 展开输出与电路输出
 
@@ -74,7 +74,7 @@ $$
 
 在有理数域和任一固定素域上，当 $s=2^{m+1}$、$m\ge 1$ 且 $d\ge 2$ 时，[一个不可约因子就可能含有 $(s/2)^{\log_2 d}+1$ 项](Paper/main.pdf#page=31)。这一项数给出了逐项输出所需的时间下界。展开项数不能用作定理 1 和定理 2 中计算因子电路的时间下界。
 
-在 $\mathbb Q$ 上，[命题 5.8](Paper/main.pdf#page=33) 给出了一族例子。即使 $n=O(d)$ 且 $H=O(d\log d)$，单个不可约因子仍可含有至少 $s^{\Omega(d^{1/3}/\log d)}$ 项。因此，完全展开的不可约分解不可能在 $s^{O(\log d)}\mathrm{poly}(n,d,H)$ 时间内完成。
+在 $\mathbb Q$ 上，[命题 47](Paper/main.pdf#page=33) 给出了一族例子。即使 $n=O(d)$ 且 $H=O(d\log d)$，单个不可约因子仍可含有至少 $s^{\Omega(d^{1/3}/\log d)}$ 项。因此，完全展开的不可约分解不可能在 $s^{O(\log d)}\mathrm{poly}(n,d,H)$ 时间内完成。
 
 **[猜想](Paper/main.pdf#page=33)**　存在可计算函数 $g$、绝对常数 $C$ 和一个确定性算法，使得对任意域 $K$ 及由 $s$ 个非零项给出的非零多项式 $f\in K[X_1,\ldots,X_n]$，令 $d=\max_i\deg_{X_i} f$，该算法在至多 $g(d)(ns)^C$ 次域运算内给出 $f$ 在 $K$ 上的完整不可约分解。对每个不可约因子的相伴类，算法用 $K$ 上的无除法算术电路表示一个代表元，并给出其重数和分解所需的标量。每次调用 $K$ 上的一元多项式分解预言机，按该次输入多项式的次数计费。
 
